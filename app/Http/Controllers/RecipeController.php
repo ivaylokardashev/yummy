@@ -1,0 +1,113 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreRecipeRequest;
+use App\Http\Requests\UpdateRecipeRequest;
+use App\Models\Recipe;
+use App\Services\RecipeImageService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class RecipeController extends Controller
+{
+    /**
+     * Display a listing of the recipes.
+     */
+    public function index(Request $request): View
+    {
+        $search = $request->string('search')->trim()->toString();
+        $category = $request->string('category')->toString();
+
+        $recipes = Recipe::query()
+            ->when($search !== '', fn ($query) => $query->where('title', 'like', "%{$search}%"))
+            ->when(
+                in_array($category, Recipe::CATEGORIES, true),
+                fn ($query) => $query->where('category', $category)
+            )
+            ->latest()
+            ->paginate(9)
+            ->withQueryString();
+
+        return view('recipes.index', [
+            'recipes' => $recipes,
+            'search' => $search,
+            'category' => $category,
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new recipe.
+     */
+    public function create(): View
+    {
+        return view('recipes.create');
+    }
+
+    /**
+     * Store a newly created recipe in storage.
+     */
+    public function store(StoreRecipeRequest $request, RecipeImageService $images): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $images->store($request->file('image'));
+        }
+
+        Recipe::create($validated);
+
+        return redirect()
+            ->route('recipes.index')
+            ->with('success', 'Recipe created successfully.');
+    }
+
+    /**
+     * Display the specified recipe.
+     */
+    public function show(Recipe $recipe): View
+    {
+        return view('recipes.show', ['recipe' => $recipe]);
+    }
+
+    /**
+     * Show the form for editing the specified recipe.
+     */
+    public function edit(Recipe $recipe): View
+    {
+        return view('recipes.edit', ['recipe' => $recipe]);
+    }
+
+    /**
+     * Update the specified recipe in storage.
+     */
+    public function update(UpdateRecipeRequest $request, Recipe $recipe, RecipeImageService $images): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $images->replace($recipe->image, $request->file('image'));
+        }
+
+        $recipe->update($validated);
+
+        return redirect()
+            ->route('recipes.show', $recipe)
+            ->with('success', 'Recipe updated successfully.');
+    }
+
+    /**
+     * Remove the specified recipe from storage.
+     */
+    public function destroy(Recipe $recipe, RecipeImageService $images): RedirectResponse
+    {
+        $images->delete($recipe->image);
+
+        $recipe->delete();
+
+        return redirect()
+            ->route('recipes.index')
+            ->with('success', 'Recipe deleted successfully.');
+    }
+}

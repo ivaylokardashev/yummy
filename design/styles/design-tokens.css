@@ -1,0 +1,28 @@
+:root {
+  --yummy-primary: #D95D39;
+  --yummy-primary-hover: #B84727;
+  --yummy-background: #FAF9F6;
+  --yummy-surface: #FFFFFF;
+  --yummy-border: #E5E0D8;
+  --yummy-text: #1E293B;
+  --yummy-muted: #64748B;
+  --yummy-easy-bg: #DCFCE7;
+  --yummy-easy-text: #166534;
+  --yummy-medium-bg: #FEF3C7;
+  --yummy-medium-text: #92400E;
+  --yummy-hard-bg: #FEE2E2;
+  --yummy-hard-text: #991B1B;
+  --yummy-success-bg: #ECFDF5;
+  --yummy-success-border: #A7F3D0;
+  --yummy-success-text: #065F46;
+  --yummy-error-bg: #FEF2F2;
+  --yummy-error-border: #FCA5A5;
+  --yummy-error-text: #B91C1C;
+  --yummy-font-display: "Playfair Display", Georgia, serif;
+  --yummy-font-body: "Inter", Arial, sans-serif;
+  --yummy-radius-card: 12px;
+  --yummy-radius-control: 8px;
+  --yummy-radius-pill: 9999px;
+  --yummy-shadow-card: 0 2px 8px rgba(30, 41, 59, .05);
+  --yummy-shadow-card-hover: 0 8px 20px rgba(30, 41, 59, .08);
+}

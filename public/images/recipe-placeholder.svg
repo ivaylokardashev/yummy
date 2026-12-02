@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Recipe image placeholder">
+    <rect width="800" height="600" fill="#F6EFE6"/>
+    <circle cx="400" cy="300" r="190" fill="#FCE8C8"/>
+    <circle cx="400" cy="300" r="140" fill="#FFFDF9" stroke="#E5E0D8" stroke-width="6"/>
+    <g fill="none" stroke="#D95D39" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M312 238v124"/>
+        <path d="M288 238v44a24 24 0 0 0 24 24h0a24 24 0 0 0 24-24v-44"/>
+        <path d="M312 306v56"/>
+        <path d="M472 238c-26 0-42 24-42 58 0 26 12 42 30 46v20"/>
+        <path d="M460 238v124"/>
+    </g>
+    <g fill="none" stroke="#D95D39" stroke-width="8" stroke-linecap="round" opacity="0.55">
+        <path d="M214 168c26-28 62-28 88 0"/>
+        <path d="M498 432c26 28 62 28 88 0"/>
+    </g>
+</svg>

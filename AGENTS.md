@@ -146,3 +146,87 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+---
+
+# Yummy Product Workflow Instructions
+
+These instructions supplement the Laravel Boost guidelines above. Keep the existing Laravel/framework rules intact.
+
+## Design-First Frontend Workflow
+
+Before implementing or changing any frontend/UI feature:
+
+1. Read the project `DESIGN.md` in full.
+2. Inspect the relevant reference mockup(s) in `design/references/` and any related assets in `design/assets/`.
+3. Identify the page, shared components, responsive behavior, and UI states affected by the feature.
+4. If the feature requires a new or materially changed screen/component, create or update its mockup/design reference before implementing its Blade/CSS/JavaScript UI. Save project-owned design references under `design/`.
+5. Implement the UI using real responsive and accessible HTML/Blade/CSS components. Never use a full-page screenshot as the implementation of interactive controls.
+6. Follow the existing Yummy design tokens and component specifications. Do not invent a competing visual style.
+7. If a new reusable component, token, or interaction pattern is introduced, update `DESIGN.md` so it remains the source of truth.
+8. Verify the resulting UI against the selected reference and check desktop, tablet, and mobile layouts.
+
+For backend-only changes that do not affect the user interface, do not generate a mockup unnecessarily.
+
+## Test-Driven Development (Required)
+
+Use the Red → Green → Refactor workflow for every feature and bug fix:
+
+1. **Red — Write tests first.** Add or update automated tests describing the expected behavior, validation, authorization (if applicable), success cases, and relevant failure/edge cases.
+2. Run the new tests and confirm they fail for the expected reason. Do not proceed based on a test that fails because of a broken test setup or unrelated environment issue.
+3. **Green — Implement the feature.** Write the smallest maintainable implementation that makes the tests pass.
+4. Run the focused tests again and confirm they pass.
+5. **Refactor — Improve safely.** Refactor implementation and tests without changing expected behavior, then rerun the relevant tests.
+6. Run the broader relevant regression suite before considering the work complete.
+
+Tests must be written before the production feature code. Do not write the feature first and add tests afterward. For frontend behavior, add suitable automated coverage where the project's test setup supports it, and perform a browser/manual visual check for layout and interaction details.
+
+## Definition of Done
+
+A feature is complete only when:
+- Its tests were written before implementation.
+- The tests failed for the expected reason before implementation.
+- The implementation makes the focused tests pass.
+- Relevant regression tests pass.
+- Frontend changes follow `DESIGN.md` and the selected mockups.
+- Responsive behavior and important interaction/error states have been checked.
+- Any changed design tokens or reusable UI patterns are documented.
+
+# Brand Assets and Icon Management
+
+Before implementing any frontend features or Blade templates, adhere to the following asset and iconography guidelines to ensure visual consistency and clean repository organization:
+
+## 1. Asset Inspection & Logo Usage
+- **Inspect Existing Assets:** Check the `design/assets/` directory for existing brand assets prior to writing frontend code.
+- **Use Official Brand Logo:** Always use the supplied **Yummy** logo located in the design assets directory rather than recreating, redrawing, or replacing it with generic icons or text-only placeholders.
+- **Avoid Duplicates:** Do not generate duplicate logo files, create unnecessary variations, or download alternative versions from external sources.
+
+## 2. Laravel Asset Pipeline Integration
+- **Runtime Availability:** Expose the supplied Yummy logo to the Laravel application through the appropriate runtime pipeline—either by placing a runtime copy in `public/images/` (referenced via `asset('images/...')`) or importing it through Vite in `resources/images/` (`Vite::asset(...)`).
+- **Separation of Concerns:** Keep source design reference assets (`design/assets/`) strictly separate from runtime application assets (`public/` or `resources/`). Do not reference `design/assets/` directly in Blade views.
+
+## 3. Iconography & Dependency Reuse
+- **Lucide Icons:** Implement all UI icons using **Lucide Icons** in strict accordance with the iconography specifications in `DESIGN.md` (Outline style, `1.5px` stroke width, `16px–20px` sizing).
+- **Reuse First:** Audit existing project dependencies (`package.json`, `composer.json`) and local assets before installing new icon packages or introducing redundant libraries.
+
+# Brand Assets and Icon Management
+
+Before implementing any frontend features or Blade templates, adhere to the following asset and iconography guidelines to ensure visual consistency and clean repository organization.
+
+## 1. Asset Inspection & Logo Usage
+
+* **Inspect Existing Assets:** Check the `design/assets/` directory for existing brand assets prior to writing frontend code.
+* **Use Official Brand Logo:** Always use the supplied Yummy logo located in the design assets directory rather than recreating, redrawing, or replacing it with generic icons or text-only placeholders.
+* **Avoid Duplicates:** Do not generate duplicate logo files, create unnecessary variations, or download alternative versions from external sources.
+
+## 2. Laravel Asset Pipeline Integration
+
+* **Runtime Availability:** Expose the supplied Yummy logo to Laravel through the project's existing asset pipeline. Use `public/images/` with Laravel's `asset()` helper or Vite with `Vite::asset()`, depending on the existing project configuration.
+* **Separation of Concerns:** Keep source design reference assets (`design/assets/`) separate from runtime application assets (`public/` or `resources/`). Do not reference `design/assets/` directly in Blade views.
+* **Logo Display:** Display the logo in the application navigation bar, following the sizing, spacing, and responsive guidelines in `DESIGN.md`.
+
+## 3. Iconography & Dependency Reuse
+
+* **Lucide Icons:** Implement UI icons using Lucide Icons in strict accordance with the iconography specifications in `DESIGN.md`, including outline style, approximately 1.5–2px stroke width, and 16–20px standard sizing.
+* **Reuse First:** Audit existing project dependencies (`package.json`, `composer.json`) and local assets before installing new icon packages or introducing redundant libraries.
+* **Consistency:** Do not mix Lucide with other icon libraries or use emoji as interface icons.
