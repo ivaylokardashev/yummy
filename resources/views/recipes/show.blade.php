@@ -30,6 +30,14 @@
             </p>
 
             <x-recipes.rating-summary :average="$recipe->ratings_avg_score" :count="$recipe->ratings_count" size="lg" />
+
+            <p class="flex items-center gap-2 text-sm font-medium text-yummy-muted">
+                <x-ui.icon name="message-circle" class="size-4 text-yummy-primary" />
+                <a href="#comments"
+                    class="rounded transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2">
+                    {{ $recipe->comments_count }} {{ Str::plural('comment', $recipe->comments_count) }}
+                </a>
+            </p>
         </div>
 
         <section aria-labelledby="instructions-heading" class="mt-8 rounded-xl border border-yummy-border bg-white p-5 shadow-card sm:p-7">
@@ -41,6 +49,8 @@
         </section>
 
         <x-recipes.rating-panel :recipe="$recipe" :user-score="$userScore" />
+
+        <x-recipes.comments :recipe="$recipe" :comments="$comments" :editing-comment-id="$editingCommentId" />
 
         <p class="mt-4 text-xs text-yummy-muted">
             Created {{ $recipe->created_at->format('M j, Y') }}

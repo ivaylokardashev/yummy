@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yummy mockup — Recipe comments</title>
+<!--
+  Design reference for Phase 4 (comments). Static mockup only — not used by the app.
+  Open this file directly in a browser. Uses the Yummy tokens from design/styles/design-tokens.css.
+  Icons are Lucide outline icons (stroke 2px): message-circle, send, pencil, trash-2, log-in, check, x, circle-check, circle-alert, clock, star.
+-->
+<link rel="stylesheet" href="../styles/design-tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--yummy-background); color: var(--yummy-text); font-family: var(--yummy-font-body); font-size: 14px; line-height: 1.5; }
+  .board { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  .board > h1 { font-family: var(--yummy-font-display); font-size: 30px; margin: 0 0 4px; }
+  .board > p.lead { color: var(--yummy-muted); margin: 0 0 32px; max-width: 820px; }
+  .section-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--yummy-muted); margin: 48px 0 12px; }
+  .note { color: var(--yummy-muted); font-size: 13px; margin: 8px 0 0; }
+  .frame { border: 1px dashed #cfc7ba; border-radius: 16px; padding: 20px; background: var(--yummy-background); }
+  svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  svg.i.sm { width: 16px; height: 16px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--yummy-primary); outline-offset: 2px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--yummy-radius-control); font-weight: 600; font-size: 14px; padding: 10px 18px; border: 0; cursor: pointer; text-decoration: none; font-family: inherit; white-space: nowrap; }
+  .btn.sm { padding: 7px 12px; font-size: 13px; }
+  .btn.primary { background: var(--yummy-primary); color: #fff; }
+  .btn.primary:hover { background: var(--yummy-primary-hover); }
+  .btn.neutral { background: #fff; color: var(--yummy-text); border: 1px solid var(--yummy-border); }
+  .btn.danger { background: #DC2626; color: #fff; }
+  .text-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 4px 6px; border-radius: 6px; font: inherit; font-size: 13px; font-weight: 600; color: var(--yummy-muted); cursor: pointer; text-decoration: none; }
+  .text-btn:hover { color: var(--yummy-primary); }
+  .text-btn.danger:hover { color: #DC2626; }
+
+  .detail { max-width: 760px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .meta { display: inline-flex; align-items: center; gap: 8px; color: var(--yummy-muted); font-size: 14px; font-weight: 500; }
+  .meta .i { color: var(--yummy-primary); }
+  .meta a { color: var(--yummy-muted); text-decoration: none; }
+  .meta a:hover { color: var(--yummy-primary); }
+  h2.title { font-family: var(--yummy-font-display); font-size: 40px; line-height: 1.15; margin: 0 0 12px; }
+
+  .panel { background: #fff; border: 1px solid var(--yummy-border); border-radius: 12px; box-shadow: var(--yummy-shadow-card); padding: 24px 28px; }
+  .panel h3 { font-family: var(--yummy-font-display); font-size: 24px; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .count { background: #F1F5F9; color: #334155; font-family: var(--yummy-font-body); font-size: 13px; font-weight: 600; border-radius: 9999px; padding: 1px 10px; }
+
+  /* Form */
+  .c-form { margin-top: 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .c-form .fields { flex: 1; min-width: 0; }
+  .c-form label.lbl { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 96px; resize: vertical; border: 1px solid var(--yummy-border); border-radius: 8px; padding: 10px 12px; font: inherit; color: var(--yummy-text); background: #fff; }
+  textarea:focus { border-color: var(--yummy-primary); box-shadow: 0 0 0 3px rgba(217, 93, 57, .2); outline: none; }
+  textarea.invalid { border-color: #EF4444; }
+  .form-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+  .help { color: var(--yummy-muted); font-size: 12px; }
+  .error-text { color: #B91C1C; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 6px; margin: 6px 0 0; }
+
+  .avatar { width: 36px; height: 36px; border-radius: 9999px; background: #FBF3EA; color: var(--yummy-primary); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex: none; }
+
+  /* List */
+  .c-list { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--yummy-border); }
+  .c-item { display: flex; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--yummy-border); }
+  .c-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .c-item.highlight { background: #FFFBF7; margin: 0 -12px; padding: 16px 12px; border-radius: 10px; }
+  .c-body { flex: 1; min-width: 0; }
+  .c-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .c-name { font-weight: 600; }
+  .c-time { color: var(--yummy-muted); font-size: 12px; }
+  .pill { display: inline-flex; align-items: center; border-radius: 9999px; padding: 1px 8px; font-size: 11px; font-weight: 600; }
+  .pill.author { background: #FBF3EA; color: var(--yummy-primary); }
+  .c-text { margin: 4px 0 0; font-size: 15px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+  .c-actions { display: flex; gap: 4px; margin-top: 6px; margin-left: -6px; }
+
+  .guest { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: var(--yummy-background); border: 1px solid var(--yummy-border); }
+  .empty { text-align: center; padding: 28px 12px 8px; color: var(--yummy-muted); }
+  .empty .ico { width: 56px; height: 56px; border-radius: 9999px; background: #FBF3EA; color: var(--yummy-primary); display: inline-flex; align-items: center; justify-content: center; }
+  .empty p.h { font-family: var(--yummy-font-display); font-size: 20px; color: var(--yummy-text); margin: 10px 0 2px; font-weight: 700; }
+  .more { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; color: var(--yummy-muted); font-size: 13px; }
+
+  .alert { display: flex; gap: 10px; align-items: center; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-weight: 500; }
+  .alert.success { background: var(--yummy-success-bg); border: 1px solid var(--yummy-success-border); color: var(--yummy-success-text); }
+
+  .dialog { max-width: 420px; margin: 0 auto; background: #fff; border: 1px solid var(--yummy-border); border-radius: 12px; box-shadow: var(--yummy-shadow-card-hover); padding: 24px; text-align: center; }
+  .dialog .ico { width: 56px; height: 56px; border-radius: 9999px; background: #FEF2F2; color: #DC2626; display: inline-flex; align-items: center; justify-content: center; }
+  .dialog h4 { font-family: var(--yummy-font-display); font-size: 24px; margin: 12px 0 6px; }
+  .dialog p { color: var(--yummy-muted); margin: 0 0 20px; }
+
+  .phone { max-width: 390px; }
+  .phone .panel { padding: 18px; }
+  .phone .c-form { flex-direction: column; }
+  .phone .c-form > .avatar { display: none; }
+  .phone .form-foot .btn { width: 100%; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
+  <symbol id="log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+</svg>
+
+<main class="board">
+  <h1>Comments — Phase 4 mockups</h1>
+  <p class="lead">A Comments section at the bottom of the recipe details page, under "Rate this recipe". Any signed-in user can comment and edit or delete their own comments; admins can delete any comment. Guests can read comments. Everything works without JavaScript.</p>
+
+  <!-- ============ 1. DETAILS HEADER LINK ============ -->
+  <p class="section-title">1 · Details page — comment count next to prep time and rating</p>
+  <div class="frame">
+    <div class="detail">
+      <h2 class="title">Creamy Tuscan Pasta</h2>
+      <div class="row">
+        <span class="meta"><svg class="i sm"><use href="#clock"/></svg>30 mins</span>
+        <span class="meta"><svg class="i sm" style="fill:currentColor"><use href="#star"/></svg><strong style="color:var(--yummy-text)">4.5</strong> · 12 ratings</span>
+        <span class="meta"><svg class="i sm"><use href="#message-circle"/></svg><a href="#comments">3 comments</a></span>
+      </div>
+    </div>
+    <p class="note">"3 comments" is a link that jumps to the Comments section. (The rating summary is the existing Phase 3 component, simplified here.)</p>
+  </div>
+
+  <!-- ============ 2. SIGNED IN — LIST ============ -->
+  <p class="section-title">2 · Comments section — signed in as Maria (reader), after posting</p>
+  <div class="frame">
+    <div class="detail">
+      <div class="alert success" role="status"><svg class="i"><use href="#circle-check"/></svg>Your comment was posted.</div>
+
+      <section class="panel" id="comments" aria-labelledby="comments-heading">
+        <h3 id="comments-heading"><svg class="i" style="color:var(--yummy-primary);width:22px;height:22px"><use href="#message-circle"/></svg>Comments <span class="count">3</span></h3>
+
+        <form class="c-form" onsubmit="return false">
+          <span class="avatar" aria-hidden="true">MC</span>
+          <div class="fields">
+            <label class="lbl" for="body-2">Add a comment</label>
+            <textarea id="body-2" placeholder="Share a tip, a swap or how it turned out…" aria-describedby="body-2-help"></textarea>
+            <div class="form-foot">
+              <span class="help" id="body-2-help">Up to 1,000 characters.</span>
+              <button class="btn primary" type="submit"><svg class="i sm"><use href="#send"/></svg>Post comment</button>
+            </div>
+          </div>
+        </form>
+
+        <ol class="c-list" aria-label="Comments, newest first">
+          <li class="c-item highlight" id="comment-3">
+            <span class="avatar" aria-hidden="true">MC</span>
+            <div class="c-body">
+              <div class="c-head"><span class="c-name">Maria Cook</span><time class="c-time" datetime="2026-12-16T10:42" title="Dec 16, 2026 at 10:42">just now</time></div>
+              <p class="c-text">Made this tonight with gluten-free fettuccine — worked perfectly. Added a pinch of chilli flakes too!</p>
+              <div class="c-actions">
+                <a class="text-btn" href="#" aria-label="Edit your comment"><svg class="i sm"><use href="#pencil"/></svg>Edit</a>
+                <button class="text-btn danger" type="button" aria-label="Delete your comment"><svg class="i sm"><use href="#trash-2"/></svg>Delete</button>
+              </div>
+            </div>
+          </li>
+          <li class="c-item" id="comment-2">
+            <span class="avatar" aria-hidden="true">YE</span>
+            <div class="c-body">
+              <div class="c-head"><span class="c-name">Yummy Editor</span><span class="pill author">Recipe author</span><time class="c-time" datetime="2026-12-15T18:05" title="Dec 15, 2026 at 18:05">yesterday</time><span class="c-time">· edited</span></div>
+              <p class="c-text">Tip: if the sauce gets too thick, loosen it with a splash of the pasta water rather than more cream.</p>
+            </div>
+          </li>
+          <li class="c-item" id="comment-1">
+            <span class="avatar" aria-hidden="true">PB</span>
+            <div class="c-body">
+              <div class="c-head"><span class="c-name">Peter Baker</span><time class="c-time" datetime="2026-12-12T09:15" title="Dec 12, 2026 at 09:15">4 days ago</time></div>
+              <p class="c-text">Family favourite now.
+Doubled the spinach.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="more"><span>Showing 1–3 of 3 comments</span></div>
+      </section>
+    </div>
+    <p class="note">Newest first, 10 per page with standard pagination links when there are more. Your own new comment is briefly highlighted. Edit/Delete show only on your own comments (Delete on every comment for admins). Line breaks in comments are kept; links are not made clickable. Times are relative ("4 days ago") with the exact date on hover. "Recipe author" marks comments by the person who wrote the recipe; "edited" appears after a change.</p>
+  </div>
+
+  <!-- ============ 3. EDITING ============ -->
+  <p class="section-title">3 · Editing your comment (in place)</p>
+  <div class="frame">
+    <div class="detail">
+      <section class="panel" aria-labelledby="comments-heading-3">
+        <h3 id="comments-heading-3"><svg class="i" style="color:var(--yummy-primary);width:22px;height:22px"><use href="#message-circle"/></svg>Comments <span class="count">3</span></h3>
+        <ol class="c-list" aria-label="Comments, newest first">
+          <li class="c-item" id="comment-3e">
+            <span class="avatar" aria-hidden="true">MC</span>
+            <div class="c-body">
+              <div class="c-head"><span class="c-name">Maria Cook</span><span class="c-time">Editing your comment</span></div>
+              <form onsubmit="return false" style="margin-top:8px">
+                <label class="sr-only" for="edit-3">Edit your comment</label>
+                <textarea id="edit-3">Made this tonight with gluten-free fettuccine — worked perfectly. Added a pinch of chilli flakes too!</textarea>
+                <div class="form-foot" style="justify-content:flex-end">
+                  <a class="btn neutral sm" href="#">Cancel</a>
+                  <button class="btn primary sm" type="submit"><svg class="i sm"><use href="#check"/></svg>Save changes</button>
+                </div>
+              </form>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+    <p class="note">Edit is a link that reloads the page with that one comment turned into a form (no JavaScript needed); Cancel goes back. After saving: "Your comment was updated."</p>
+  </div>
+
+  <!-- ============ 4. DELETE DIALOG ============ -->
+  <p class="section-title">4 · Deleting — reuses the confirmation dialog</p>
+  <div class="frame">
+    <div class="dialog" role="dialog" aria-labelledby="dlg-title">
+      <span class="ico"><svg class="i" style="width:28px;height:28px"><use href="#trash-2"/></svg></span>
+      <h4 id="dlg-title">Are you sure?</h4>
+      <p>This action cannot be undone. Do you really want to delete this comment?</p>
+      <div style="display:flex;gap:12px;justify-content:center"><button class="btn neutral" type="button">Cancel</button><button class="btn danger" type="button"><svg class="i sm"><use href="#trash-2"/></svg>Delete comment</button></div>
+    </div>
+    <p class="note">Same dialog as deleting a recipe, with comment wording. After deleting: "The comment was deleted."</p>
+  </div>
+
+  <!-- ============ 5. GUEST + EMPTY ============ -->
+  <p class="section-title">5 · Guest, and a recipe with no comments yet</p>
+  <div class="frame">
+    <div class="detail">
+      <section class="panel" aria-labelledby="comments-heading-5">
+        <h3 id="comments-heading-5"><svg class="i" style="color:var(--yummy-primary);width:22px;height:22px"><use href="#message-circle"/></svg>Comments <span class="count">0</span></h3>
+        <div class="guest">
+          <span style="color:var(--yummy-muted)">Log in to join the conversation.</span>
+          <a class="btn neutral sm" href="#"><svg class="i sm"><use href="#log-in"/></svg>Log in to comment</a>
+        </div>
+        <div class="empty">
+          <span class="ico"><svg class="i" style="width:26px;height:26px"><use href="#message-circle"/></svg></span>
+          <p class="h">No comments yet</p>
+          <p style="margin:0">Be the first to share a tip or how it turned out.</p>
+        </div>
+      </section>
+    </div>
+    <p class="note">Guests read every comment but see "Log in to comment" instead of the form; it returns them to the Comments section after logging in.</p>
+  </div>
+
+  <!-- ============ 6. VALIDATION ============ -->
+  <p class="section-title">6 · Validation</p>
+  <div class="frame">
+    <div class="detail">
+      <section class="panel" aria-labelledby="comments-heading-6">
+        <h3 id="comments-heading-6"><svg class="i" style="color:var(--yummy-primary);width:22px;height:22px"><use href="#message-circle"/></svg>Comments <span class="count">3</span></h3>
+        <form class="c-form" onsubmit="return false">
+          <span class="avatar" aria-hidden="true">MC</span>
+          <div class="fields">
+            <label class="lbl" for="body-6">Add a comment</label>
+            <textarea id="body-6" class="invalid" aria-invalid="true" aria-describedby="body-6-error"></textarea>
+            <p class="error-text" id="body-6-error"><svg class="i sm"><use href="#circle-alert"/></svg>Please write a comment before posting.</p>
+            <div class="form-foot">
+              <span class="help">Up to 1,000 characters.</span>
+              <button class="btn primary" type="submit"><svg class="i sm"><use href="#send"/></svg>Post comment</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+    <p class="note">Other message: "Comments can be up to 1,000 characters." The text you typed is kept after an error.</p>
+  </div>
+
+  <!-- ============ 7. MOBILE ============ -->
+  <p class="section-title">7 · Mobile (390px)</p>
+  <div class="frame phone">
+    <section class="panel" aria-labelledby="comments-heading-7">
+      <h3 id="comments-heading-7"><svg class="i" style="color:var(--yummy-primary);width:22px;height:22px"><use href="#message-circle"/></svg>Comments <span class="count">3</span></h3>
+      <form class="c-form" onsubmit="return false">
+        <span class="avatar" aria-hidden="true">MC</span>
+        <div class="fields" style="width:100%">
+          <label class="lbl" for="body-7">Add a comment</label>
+          <textarea id="body-7" placeholder="Share a tip, a swap or how it turned out…"></textarea>
+          <div class="form-foot">
+            <span class="help">Up to 1,000 characters.</span>
+            <button class="btn primary" type="submit"><svg class="i sm"><use href="#send"/></svg>Post comment</button>
+          </div>
+        </div>
+      </form>
+      <ol class="c-list" aria-label="Comments, newest first">
+        <li class="c-item">
+          <span class="avatar" aria-hidden="true">YE</span>
+          <div class="c-body">
+            <div class="c-head"><span class="c-name">Yummy Editor</span><span class="pill author">Recipe author</span><time class="c-time">yesterday</time></div>
+            <p class="c-text">Tip: if the sauce gets too thick, loosen it with a splash of the pasta water rather than more cream.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <p class="note">The form's avatar is hidden and the Post button goes full width.</p>
+  </div>
+</main>
+</body>
+</html>

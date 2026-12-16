@@ -1,4 +1,4 @@
-@props(['id', 'title', 'action', 'method' => 'DELETE', 'confirmLabel' => 'Delete'])
+@props(['id', 'title' => null, 'action', 'method' => 'DELETE', 'confirmLabel' => 'Delete', 'message' => null])
 
 <dialog id="{{ $id }}" aria-labelledby="{{ $id }}-title"
     class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-yummy-border bg-yummy-surface p-6 text-center text-yummy-text shadow-card-hover">
@@ -16,8 +16,13 @@
     <h2 id="{{ $id }}-title" class="mt-4 font-display text-2xl font-bold leading-tight">Are you sure?</h2>
 
     <p class="mt-2 text-sm leading-relaxed text-yummy-muted">
-        This action cannot be undone. Do you really want to delete the recipe
-        <strong class="font-semibold text-yummy-text">&ldquo;{{ $title }}&rdquo;</strong>?
+        This action cannot be undone.
+        @if ($message)
+            {{ $message }}
+        @else
+            Do you really want to delete the recipe
+            <strong class="font-semibold text-yummy-text">&ldquo;{{ $title }}&rdquo;</strong>?
+        @endif
     </p>
 
     <div class="mt-6 flex flex-wrap justify-center gap-3">

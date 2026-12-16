@@ -303,6 +303,7 @@ For multiple validation errors, show a concise heading and a readable list of er
 - Include a close button with an accessible label.
 - Use a semantic dialog implementation, manage keyboard focus, support Escape where appropriate, and return focus to the trigger after closing.
 - Deletion must still be protected by server-side authorization/validation as appropriate; a client-side dialog is not a security control.
+- `x-ui.confirm-dialog` names the recipe by default (`title`); pass `message` for other items, e.g. `message="Do you really want to delete this comment?"` with `confirm-label="Delete comment"`.
 
 ### 4.12 Input with icon, help text and label aside (`x-ui.input`)
 
@@ -376,6 +377,17 @@ Role badges reuse the badge pill (`x-ui.badge type="role"`):
 - Rated: a cream pill `Your rating: 4 stars` (filled star), the user's star preselected, `Update rating`, and a muted `Remove my rating` text button (`x`, red on hover) in its own DELETE form.
 - Guest: a muted line `Log in to rate this recipe and help other cooks.` and a neutral small `Log in to rate` button (`log-in`) that returns to `#rate` after logging in.
 - Validation: inline error `Choose a rating from 1 to 5 stars.` under the stars (`circle-alert`), linked to the fieldset with `aria-describedby`.
+
+### 4.21 Comments section (`x-recipes.comments`)
+
+- White panel like the rating panel, `id="comments"` with `scroll-mt-24`; heading `Comments` (Playfair, 24px) with a terracotta `message-circle` icon and a slate count pill.
+- **Form** (signed in): 36px avatar (hidden on mobile), visible label `Add a comment`, 3-row resizable textarea (placeholder `Share a tip, a swap or how it turned out…`, `maxlength="1000"`), help text `Up to 1,000 characters.` and a primary `Post comment` button (`send`), full width on mobile.
+- **Guest:** the muted line `Log in to join the conversation.` and a neutral small `Log in to comment` button (`log-in`) that returns to `#comments` after logging in.
+- **List:** `<ol>` newest first, 10 per page (`comments_page`, links keep `#comments`). Each item: avatar initials, name, optional cream `Recipe author` pill, relative time in a `<time>` element (exact date in `title`), `· edited` after a change, then the text (15px, line breaks kept, HTML escaped, links not made clickable).
+- **Actions:** small muted text buttons under the text: `Edit` (`pencil`, author only) links to `?edit_comment={id}#comment-{id}`, which renders that comment as a form with `Cancel` / `Save changes` (`check`); `Delete` (`trash-2`, red on hover; the author or an admin) opens the confirmation dialog.
+- A comment you just posted is highlighted with a `#FFFBF7` background.
+- **Empty:** cream circle with `message-circle`, `No comments yet` (Playfair, 20px) and `Be the first to share a tip or how it turned out.`
+- **Validation:** inline errors under the textarea (`Please write a comment before posting.`, `Comments can be up to 1,000 characters.`); edit errors use their own error bag so they show only on the comment being edited.
 
 ---
 
@@ -482,6 +494,8 @@ Use **Lucide** outline icons consistently. Do not mix Lucide with Heroicons or e
 | Rating stars / your rating | `star` (filled with `fill-current` when active) |
 | Save / update rating | `check` |
 | Remove my rating | `x` |
+| Comments / comment count | `message-circle` |
+| Post comment | `send` |
 
 Inspect existing dependencies before installing Lucide. Use the appropriate Lucide integration for the existing Laravel and frontend setup.
 
@@ -662,6 +676,15 @@ Reference: `design/references/recipe-rating.html`.
 - **Cards:** the rating summary sits between the title and the prep time.
 - **Details:** the summary (large) sits beside the prep time; the rating panel follows the Instructions section.
 - Any signed-in user (reader, editor or admin) may rate; one rating per user per recipe, saving again replaces it. Flash messages: `Thanks! You rated this recipe 4 stars.` and `Your rating was removed.`
+
+### 9.6d Comments — `recipes/show.blade.php`
+
+Reference: `design/references/recipe-comments.html`.
+
+- A `N comments` link (`message-circle`) beside the prep time and rating jumps to `#comments`.
+- The comments section follows the rating panel.
+- Any signed-in user may comment; only the author may edit; the author or an admin may delete. Editors have no extra comment rights.
+- Flash messages: `Your comment was posted.`, `Your comment was updated.`, `The comment was deleted.`
 
 ### 9.7 Feedback states
 

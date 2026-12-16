@@ -180,7 +180,8 @@ Roles: **Reader** (default for everyone who registers), **Editor** (adds and edi
 - [x] Any signed-in user rates, changes or removes their own rating; guests are invited to log in and return to the rating panel.
 
 ## Phase 8: Comments
-- [ ] `comments` table; logged-in users comment; owners edit/delete their own; admins delete any.
+- [x] `comments` table; logged-in users comment; owners edit/delete their own; admins delete any.
+- [x] Comments on the details page: newest first, 10 per page, in-place editing, guests invited to log in (`design/references/recipe-comments.html`).
 
 ## Phase 9: Favorites
 - [ ] `favorites` table; heart toggle on cards and details; "My Favorites" page.

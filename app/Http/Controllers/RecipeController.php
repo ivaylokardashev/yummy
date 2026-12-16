@@ -73,11 +73,23 @@ class RecipeController extends Controller
      */
     public function show(Request $request, Recipe $recipe): View
     {
-        $recipe->loadAvg('ratings', 'score')->loadCount('ratings');
+        $recipe->loadAvg('ratings', 'score')->loadCount(['ratings', 'comments']);
+
+        $comments = $recipe->comments()
+            ->with('user:id,name')
+            ->latest('id')
+            ->paginate(10, pageName: 'comments_page')
+            ->fragment('comments');
+
+        $editingComment = $comments->firstWhere('id', $request->integer('edit_comment'));
 
         return view('recipes.show', [
             'recipe' => $recipe,
             'userScore' => $request->user()?->ratings()->whereBelongsTo($recipe)->value('score'),
+            'comments' => $comments,
+            'editingCommentId' => $editingComment && $request->user()?->can('update', $editingComment)
+                ? $editingComment->id
+                : null,
         ]);
     }
 

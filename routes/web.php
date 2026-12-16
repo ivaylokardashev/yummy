@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\RecipeController as AdminRecipeController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\UserRoleController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\RecipeRatingController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,9 @@ Route::middleware('auth')->group(function () {
     Route::get('recipes/{recipe}/rate', [RecipeRatingController::class, 'create'])->name('recipes.rate');
     Route::put('recipes/{recipe}/rating', [RecipeRatingController::class, 'update'])->name('recipes.rating.update');
     Route::delete('recipes/{recipe}/rating', [RecipeRatingController::class, 'destroy'])->name('recipes.rating.destroy');
+
+    Route::get('recipes/{recipe}/comment', [CommentController::class, 'create'])->name('recipes.comment');
+    Route::resource('recipes.comments', CommentController::class)->shallow()->only(['store', 'update', 'destroy']);
 });
 
 Route::resource('recipes', RecipeController::class)->only(['index', 'show']);

@@ -62,6 +62,16 @@ class Recipe extends Model
     }
 
     /**
+     * Get the comments on the recipe.
+     *
+     * @return HasMany<Comment, $this>
+     */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
