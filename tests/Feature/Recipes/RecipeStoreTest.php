@@ -71,7 +71,7 @@ class RecipeStoreTest extends TestCase
             'prep_time' => 30,
             'difficulty' => 'Easy',
             'instructions' => 'Whisk and cook.',
-            'image' => UploadedFile::fake()->image('pancakes.jpg', 1200, 900),
+            'image' => $this->sampleImage('pancakes.jpg'),
         ]);
 
         $response->assertRedirect(route('recipes.index'));
@@ -171,10 +171,10 @@ class RecipeStoreTest extends TestCase
             'prep_time' => 30,
             'difficulty' => 'Easy',
             'instructions' => 'Whisk and cook.',
-            'image' => UploadedFile::fake()->image('pancakes.jpg')->size(5121),
+            'image' => $this->sampleImage('pancakes.jpg')->size(5121),
         ]);
 
-        $response->assertSessionHasErrors('image');
+        $response->assertSessionHasErrors(['image' => 'The image field must not be greater than 5120 kilobytes.']);
         $this->assertDatabaseCount('recipes', 0);
     }
 

@@ -12,7 +12,7 @@ class RecipeImageServiceTest extends TestCase
     public function test_store_writes_the_image_to_the_public_disk_and_returns_its_relative_path(): void
     {
         Storage::fake('public');
-        $image = UploadedFile::fake()->image('pancakes.jpg', 800, 600);
+        $image = $this->sampleImage('pancakes.jpg');
 
         $path = (new RecipeImageService)->store($image);
 
@@ -24,7 +24,7 @@ class RecipeImageServiceTest extends TestCase
     {
         Storage::fake('public');
         Storage::disk('public')->put('recipes/old-image.jpg', 'old contents');
-        $image = UploadedFile::fake()->image('new-image.webp', 800, 600);
+        $image = $this->sampleImage('new-image.webp');
 
         $path = (new RecipeImageService)->replace('recipes/old-image.jpg', $image);
 

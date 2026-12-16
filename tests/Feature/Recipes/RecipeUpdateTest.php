@@ -5,7 +5,6 @@ namespace Tests\Feature\Recipes;
 use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -77,7 +76,7 @@ class RecipeUpdateTest extends TestCase
             'prep_time' => 40,
             'difficulty' => 'Hard',
             'instructions' => 'Cook it well.',
-            'image' => UploadedFile::fake()->image('replacement.webp', 1200, 900),
+            'image' => $this->sampleImage('replacement.webp'),
         ])->assertRedirect(route('recipes.show', $recipe));
 
         $image = $recipe->refresh()->image;
