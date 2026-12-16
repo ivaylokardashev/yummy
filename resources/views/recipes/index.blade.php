@@ -76,8 +76,12 @@
                     </span>
 
                     <h2 id="empty-heading" class="mt-5 font-display text-2xl font-bold text-yummy-text">No recipes yet</h2>
-                    <p class="mt-2 text-sm text-yummy-muted">Start by adding your first delicious recipe!</p>
-                    <x-ui.button :href="route('recipes.create')" icon="plus" class="mt-6">Add Your First Recipe</x-ui.button>
+                    @can('create', App\Models\Recipe::class)
+                        <p class="mt-2 text-sm text-yummy-muted">Start by adding your first delicious recipe!</p>
+                        <x-ui.button :href="route('recipes.create')" icon="plus" class="mt-6">Add Your First Recipe</x-ui.button>
+                    @else
+                        <p class="mt-2 text-sm text-yummy-muted">Check back soon for delicious new recipes.</p>
+                    @endcan
                 </div>
             @endif
         </section>

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Recipes;
 
 use App\Models\Recipe;
+use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
@@ -67,6 +68,8 @@ class RecipeIndexTest extends TestCase
 
     public function test_index_renders_the_empty_state_when_there_are_no_recipes(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $this->get(route('recipes.index'))
             ->assertOk()
             ->assertSee('No recipes yet')
@@ -75,6 +78,8 @@ class RecipeIndexTest extends TestCase
 
     public function test_index_renders_a_recipe_card_with_its_metadata_and_actions(): void
     {
+        $this->actingAs(User::factory()->admin()->create());
+
         $recipe = Recipe::factory()->easy()->breakfast()->create([
             'title' => 'Classic Berry Pancakes',
             'prep_time' => 30,

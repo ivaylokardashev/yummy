@@ -34,19 +34,25 @@
                 View
             </a>
 
+            @can('update', $recipe)
             <a href="{{ route('recipes.edit', $recipe) }}"
                 class="inline-flex items-center gap-1.5 rounded text-yummy-primary transition-colors hover:text-yummy-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2">
                 <x-ui.icon name="pencil" class="size-4" />
                 Edit
             </a>
+            @endcan
 
+            @can('delete', $recipe)
             <button type="button" data-dialog-target="{{ $dialogId }}"
                 class="inline-flex items-center gap-1.5 rounded text-yummy-danger transition-colors hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-danger focus-visible:ring-offset-2">
                 <x-ui.icon name="trash-2" class="size-4" />
                 Delete
             </button>
+            @endcan
         </div>
     </div>
 </article>
 
-<x-ui.confirm-dialog :id="$dialogId" :title="$recipe->title" :action="route('recipes.destroy', $recipe)" />
+@can('delete', $recipe)
+    <x-ui.confirm-dialog :id="$dialogId" :title="$recipe->title" :action="route('recipes.destroy', $recipe)" />
+@endcan

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yummy mockup — Accounts: header states, log in, register, password reset</title>
+<!--
+  Design reference for Phase 1 (accounts & roles). Static mockup only — not used by the app.
+  Open this file directly in a browser. Uses the Yummy tokens from design/styles/design-tokens.css.
+  Icons are Lucide outline icons (stroke 2px), inlined the same way as resources/views/components/ui/icon.blade.php.
+-->
+<link rel="stylesheet" href="../styles/design-tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--yummy-background); color: var(--yummy-text); font-family: var(--yummy-font-body); font-size: 14px; line-height: 1.5; }
+  .board { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  .board > h1 { font-family: var(--yummy-font-display); font-size: 30px; margin: 0 0 4px; }
+  .board > p.lead { color: var(--yummy-muted); margin: 0 0 32px; }
+  .section-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--yummy-muted); margin: 40px 0 12px; }
+  .note { color: var(--yummy-muted); font-size: 13px; margin: 6px 0 0; }
+  .frame { border: 1px dashed #cfc7ba; border-radius: 16px; padding: 16px; background: #fff8; }
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: start; }
+
+  svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  svg.i.sm { width: 16px; height: 16px; }
+
+  /* Header */
+  .header { background: var(--yummy-surface); border: 1px solid var(--yummy-border); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; }
+  .header img { height: 40px; display: block; }
+  .header .right { display: flex; align-items: center; gap: 20px; }
+  .nav a { font-weight: 600; color: var(--yummy-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .nav a.active { color: var(--yummy-primary); }
+  .nav { display: flex; gap: 20px; }
+  .text-link { font-weight: 600; color: var(--yummy-text); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .text-link:hover { color: var(--yummy-primary); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--yummy-radius-control); font-weight: 600; font-size: 14px; padding: 12px 20px; border: 0; cursor: pointer; text-decoration: none; font-family: inherit; }
+  .btn.sm { padding: 8px 14px; }
+  .btn.primary { background: var(--yummy-primary); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .btn.primary:hover { background: var(--yummy-primary-hover); }
+  .btn.secondary { background: #fff; color: var(--yummy-primary); border: 2px solid var(--yummy-primary); }
+  .btn.block { width: 100%; }
+  .btn:focus-visible, .text-link:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--yummy-primary); outline-offset: 2px; }
+
+  .user-menu { position: relative; }
+  .user-menu summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding: 6px 10px 6px 6px; border: 1px solid var(--yummy-border); border-radius: 9999px; font-weight: 600; }
+  .user-menu summary::-webkit-details-marker { display: none; }
+  .avatar { width: 28px; height: 28px; border-radius: 9999px; background: #FBF3EA; color: var(--yummy-primary); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+  .menu { position: absolute; right: 0; top: calc(100% + 8px); width: 230px; background: #fff; border: 1px solid var(--yummy-border); border-radius: 12px; box-shadow: var(--yummy-shadow-card-hover); padding: 8px; z-index: 5; }
+  .menu .who { padding: 8px 10px 10px; border-bottom: 1px solid var(--yummy-border); margin-bottom: 6px; }
+  .menu .who strong { display: block; }
+  .menu .who span.email { color: var(--yummy-muted); font-size: 12px; }
+  .menu button, .menu a { width: 100%; display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 8px 10px; border-radius: 8px; font: inherit; font-weight: 600; color: var(--yummy-text); cursor: pointer; text-decoration: none; }
+  .menu button:hover, .menu a:hover { background: #FBF3EA; color: var(--yummy-primary); }
+
+  .role { display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; padding: 2px 10px; font-size: 12px; font-weight: 600; margin-top: 4px; }
+  .role.reader { background: #F1F5F9; color: #334155; }
+  .role.editor { background: #E9E3F8; color: #44336B; }
+  .role.admin { background: #FCE8C8; color: #713F12; }
+
+  /* Auth card */
+  .auth-page { background: var(--yummy-background); border-radius: 12px; padding: 40px 16px; display: flex; justify-content: center; }
+  .card { width: 100%; max-width: 440px; background: var(--yummy-surface); border: 1px solid var(--yummy-border); border-radius: var(--yummy-radius-card); box-shadow: var(--yummy-shadow-card); padding: 32px; }
+  .card .logo { display: flex; justify-content: center; margin-bottom: 20px; }
+  .card .logo img { height: 48px; }
+  .card h2 { font-family: var(--yummy-font-display); font-size: 28px; line-height: 1.2; text-align: center; margin: 0; }
+  .card p.sub { text-align: center; color: var(--yummy-muted); margin: 6px 0 24px; }
+  .field { margin-bottom: 16px; }
+  .label-row { display: flex; justify-content: space-between; align-items: baseline; }
+  label { font-size: 14px; font-weight: 600; display: block; margin-bottom: 6px; }
+  .req { color: #DC2626; margin-left: 2px; }
+  .control { position: relative; }
+  .control svg.i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--yummy-muted); width: 16px; height: 16px; }
+  input[type=text], input[type=email], input[type=password] { width: 100%; border: 1px solid var(--yummy-border); border-radius: var(--yummy-radius-control); padding: 10px 12px 10px 36px; font: inherit; color: var(--yummy-text); background: #fff; }
+  input:focus { outline: none; border-color: var(--yummy-primary); box-shadow: 0 0 0 3px rgba(217,93,57,.2); }
+  input[aria-invalid=true] { border-color: #FCA5A5; background: #FEF2F2; }
+  .error-text { display: flex; gap: 6px; align-items: center; color: var(--yummy-error-text); font-size: 13px; margin-top: 6px; }
+  .help { color: var(--yummy-muted); font-size: 12px; margin-top: 6px; }
+  .link { color: var(--yummy-primary); font-weight: 600; text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .small-link { font-size: 13px; }
+  .check { display: flex; align-items: center; gap: 8px; font-weight: 500; margin: 4px 0 20px; }
+  .check input { width: 16px; height: 16px; accent-color: var(--yummy-primary); }
+  .card .foot { text-align: center; color: var(--yummy-muted); margin: 20px 0 0; padding-top: 20px; border-top: 1px solid var(--yummy-border); }
+  .alert { display: flex; gap: 10px; align-items: flex-start; border-radius: 10px; padding: 12px 14px; margin-bottom: 20px; font-weight: 500; }
+  .alert.error { background: var(--yummy-error-bg); border: 1px solid var(--yummy-error-border); color: var(--yummy-error-text); }
+  .alert.success { background: var(--yummy-success-bg); border: 1px solid var(--yummy-success-border); color: var(--yummy-success-text); }
+
+  .phone { max-width: 390px; }
+  .phone .header { padding: 10px 14px; }
+  .phone .header img { height: 32px; }
+  .phone .card { padding: 24px 20px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></symbol>
+  <symbol id="log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+  <symbol id="user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+</svg>
+
+<main class="board">
+  <h1>Accounts — Phase 1 mockups</h1>
+  <p class="lead">Header states per role, Log in, Register and password reset. Same tokens, inputs and buttons as the existing recipe forms.</p>
+
+  <!-- ===================== HEADER STATES ===================== -->
+  <p class="section-title">1 · Header — guest (not logged in)</p>
+  <div class="header">
+    <img src="../images/brandings/yummy-logo.png" alt="Yummy">
+    <div class="right">
+      <nav class="nav" aria-label="Main navigation"><a class="active" href="#">Home</a></nav>
+      <a class="text-link" href="#login"><svg class="i"><use href="#log-in"/></svg>Log in</a>
+      <a class="btn primary sm" href="#register"><svg class="i sm"><use href="#user-plus"/></svg>Register</a>
+    </div>
+  </div>
+  <p class="note">Guests browse and read everything. No "Add New Recipe" and no Edit/Delete on cards.</p>
+
+  <p class="section-title">2 · Header — reader (menu open)</p>
+  <div class="header">
+    <img src="../images/brandings/yummy-logo.png" alt="Yummy">
+    <div class="right">
+      <nav class="nav" aria-label="Main navigation"><a class="active" href="#">Home</a></nav>
+      <details class="user-menu" open>
+        <summary aria-label="Account menu for Maria Cook"><span class="avatar" aria-hidden="true">MC</span>Maria<svg class="i sm"><use href="#chevron-down"/></svg></summary>
+        <div class="menu">
+          <div class="who"><strong>Maria Cook</strong><span class="email">maria@example.com</span><br><span class="role reader">Reader</span></div>
+          <button type="button"><svg class="i sm"><use href="#log-out"/></svg>Log out</button>
+        </div>
+      </details>
+    </div>
+  </div>
+  <p class="note" style="margin-top:150px">Reader: can rate, comment and save favorites (later phases). The menu is a native &lt;details&gt; disclosure — keyboard accessible without JavaScript. "Log out" is a POST form button.</p>
+
+  <p class="section-title">3 · Header — editor / admin</p>
+  <div class="header">
+    <img src="../images/brandings/yummy-logo.png" alt="Yummy">
+    <div class="right">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="#">Home</a>
+        <a href="#"><svg class="i sm"><use href="#shield-check"/></svg>Admin</a>
+      </nav>
+      <a class="btn primary sm" href="#"><svg class="i sm"><use href="#plus"/></svg>Add New Recipe</a>
+      <details class="user-menu">
+        <summary aria-label="Account menu for Yummy Admin"><span class="avatar" aria-hidden="true">YA</span>Admin<svg class="i sm"><use href="#chevron-down"/></svg></summary>
+      </details>
+    </div>
+  </div>
+  <p class="note">Editors and admins see "Admin" (Phase 2 admin area) and "Add New Recipe". Only admins see Delete actions and the Users tab. The role badge in the menu reads Editor (lilac) or Admin (amber).</p>
+
+  <p class="section-title">4 · Role badges</p>
+  <div style="display:flex; gap:10px"><span class="role reader">Reader</span><span class="role editor">Editor</span><span class="role admin">Admin</span></div>
+  <p class="note">Reuses the pill shape and pastel palette of the category badges.</p>
+
+  <!-- ===================== LOGIN ===================== -->
+  <p class="section-title" id="login">5 · Log in — default and error state</p>
+  <div class="grid">
+    <div class="auth-page">
+      <section class="card" aria-labelledby="login-title">
+        <div class="logo"><img src="../images/brandings/yummy-logo.png" alt="Yummy"></div>
+        <h2 id="login-title">Welcome back</h2>
+        <p class="sub">Log in to rate, comment on and save your favorite recipes.</p>
+        <form>
+          <div class="field">
+            <label for="l-email">Email<span class="req" aria-hidden="true">*</span></label>
+            <div class="control"><svg class="i"><use href="#mail"/></svg><input id="l-email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="l-pass">Password<span class="req" aria-hidden="true">*</span></label><a class="link small-link" href="#forgot">Forgot password?</a></div>
+            <div class="control"><svg class="i"><use href="#lock"/></svg><input id="l-pass" type="password" autocomplete="current-password" required></div>
+          </div>
+          <label class="check"><input type="checkbox"> Remember me</label>
+          <button class="btn primary block" type="button"><svg class="i sm"><use href="#log-in"/></svg>Log in</button>
+        </form>
+        <p class="foot">New to Yummy? <a class="link" href="#register">Create an account</a></p>
+      </section>
+    </div>
+
+    <div class="auth-page">
+      <section class="card" aria-labelledby="login-err-title">
+        <div class="logo"><img src="../images/brandings/yummy-logo.png" alt="Yummy"></div>
+        <h2 id="login-err-title">Welcome back</h2>
+        <p class="sub">Log in to rate, comment on and save your favorite recipes.</p>
+        <div class="alert error" role="alert"><svg class="i"><use href="#circle-alert"/></svg>These credentials do not match our records.</div>
+        <form>
+          <div class="field">
+            <label for="l2-email">Email<span class="req" aria-hidden="true">*</span></label>
+            <div class="control"><svg class="i"><use href="#mail"/></svg><input id="l2-email" type="email" value="maria@example.com" aria-invalid="true" aria-describedby="l2-email-error"></div>
+            <p class="error-text" id="l2-email-error"><svg class="i sm"><use href="#circle-alert"/></svg>These credentials do not match our records.</p>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="l2-pass">Password<span class="req" aria-hidden="true">*</span></label><a class="link small-link" href="#forgot">Forgot password?</a></div>
+            <div class="control"><svg class="i"><use href="#lock"/></svg><input id="l2-pass" type="password"></div>
+          </div>
+          <label class="check"><input type="checkbox"> Remember me</label>
+          <button class="btn primary block" type="button"><svg class="i sm"><use href="#log-in"/></svg>Log in</button>
+        </form>
+        <p class="foot">New to Yummy? <a class="link" href="#register">Create an account</a></p>
+      </section>
+    </div>
+  </div>
+  <p class="note">Email keeps the typed value after a failed attempt; password is cleared. Too many attempts show the rate-limit message in the same alert.</p>
+
+  <!-- ===================== REGISTER ===================== -->
+  <p class="section-title" id="register">6 · Register — desktop and mobile</p>
+  <div class="grid">
+    <div class="auth-page">
+      <section class="card" aria-labelledby="reg-title">
+        <div class="logo"><img src="../images/brandings/yummy-logo.png" alt="Yummy"></div>
+        <h2 id="reg-title">Join Yummy</h2>
+        <p class="sub">Create a free account to rate, comment on and save recipes.</p>
+        <form>
+          <div class="field">
+            <label for="r-name">Name<span class="req" aria-hidden="true">*</span></label>
+            <div class="control"><svg class="i"><use href="#user"/></svg><input id="r-name" type="text" placeholder="Your name" autocomplete="name"></div>
+          </div>
+          <div class="field">
+            <label for="r-email">Email<span class="req" aria-hidden="true">*</span></label>
+            <div class="control"><svg class="i"><use href="#mail"/></svg><input id="r-email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+          </div>
+          <div class="field">
+            <label for="r-pass">Password<span class="req" aria-hidden="true">*</span></label>
+            <div class="control"><svg class="i"><use href="#lock"/></svg><input id="r-pass" type="password" autocomplete="new-password" aria-describedby="r-pass-help"></div>
+            <p class="help" id="r-pass-help">At least 8 characters.</p>
+          </div>
+          <div class="field">
+            <label for="r-pass2">Confirm password<span class="req" aria-hidden="true">*</span></label>
+            <div class="control"><svg class="i"><use href="#lock"/></svg><input id="r-pass2" type="password" autocomplete="new-password"></div>
+          </div>
+          <button class="btn primary block" type="button" style="margin-top:8px"><svg class="i sm"><use href="#user-plus"/></svg>Create account</button>
+        </form>
+        <p class="foot">Already have an account? <a class="link" href="#login">Log in</a></p>
+      </section>
+    </div>
+
+    <div class="frame phone" aria-label="Mobile width (390px)">
+      <div class="header"><img src="../images/brandings/yummy-logo.png" alt="Yummy">
+        <div class="right" style="gap:12px"><a class="text-link" href="#login" aria-label="Log in"><svg class="i"><use href="#log-in"/></svg></a><a class="btn primary sm" href="#register">Register</a></div>
+      </div>
+      <div class="auth-page" style="padding:20px 0 0">
+        <section class="card" aria-labelledby="reg-m-title">
+          <h2 id="reg-m-title">Join Yummy</h2>
+          <p class="sub">Create a free account to rate, comment on and save recipes.</p>
+          <div class="field">
+            <label for="rm-name">Name<span class="req" aria-hidden="true">*</span></label>
+            <div class="control"><svg class="i"><use href="#user"/></svg><input id="rm-name" type="text" value="" aria-invalid="true" aria-describedby="rm-name-error"></div>
+            <p class="error-text" id="rm-name-error"><svg class="i sm"><use href="#circle-alert"/></svg>The name field is required.</p>
+          </div>
+          <div class="field">
+            <label for="rm-email">Email<span class="req" aria-hidden="true">*</span></label>
+            <div class="control"><svg class="i"><use href="#mail"/></svg><input id="rm-email" type="email" value="maria@example.com" aria-invalid="true" aria-describedby="rm-email-error"></div>
+            <p class="error-text" id="rm-email-error"><svg class="i sm"><use href="#circle-alert"/></svg>The email has already been taken.</p>
+          </div>
+          <button class="btn primary block" type="button"><svg class="i sm"><use href="#user-plus"/></svg>Create account</button>
+          <p class="foot">Already have an account? <a class="link" href="#login">Log in</a></p>
+        </section>
+      </div>
+    </div>
+  </div>
+  <p class="note">On mobile the logo inside the card is hidden (it is already in the header); "Log in" collapses to an icon button with an accessible label. Inline errors use the existing error style.</p>
+
+  <!-- ===================== PASSWORD RESET ===================== -->
+  <p class="section-title" id="forgot">7 · Forgot password and reset password</p>
+  <div class="grid">
+    <div class="auth-page">
+      <section class="card" aria-labelledby="fp-title">
+        <h2 id="fp-title">Forgot your password?</h2>
+        <p class="sub">Enter your email and we'll send you a link to choose a new one.</p>
+        <div class="alert success" role="status"><svg class="i"><use href="#circle-check"/></svg>We have emailed your password reset link.</div>
+        <div class="field">
+          <label for="fp-email">Email<span class="req" aria-hidden="true">*</span></label>
+          <div class="control"><svg class="i"><use href="#mail"/></svg><input id="fp-email" type="email" value="maria@example.com"></div>
+        </div>
+        <button class="btn primary block" type="button"><svg class="i sm"><use href="#mail"/></svg>Email reset link</button>
+        <p class="foot"><a class="link" href="#login">Back to log in</a></p>
+      </section>
+    </div>
+
+    <div class="auth-page">
+      <section class="card" aria-labelledby="rp-title">
+        <h2 id="rp-title">Choose a new password</h2>
+        <p class="sub">Your new password must be at least 8 characters.</p>
+        <div class="field">
+          <label for="rp-email">Email<span class="req" aria-hidden="true">*</span></label>
+          <div class="control"><svg class="i"><use href="#mail"/></svg><input id="rp-email" type="email" value="maria@example.com"></div>
+        </div>
+        <div class="field">
+          <label for="rp-pass">New password<span class="req" aria-hidden="true">*</span></label>
+          <div class="control"><svg class="i"><use href="#lock"/></svg><input id="rp-pass" type="password"></div>
+        </div>
+        <div class="field">
+          <label for="rp-pass2">Confirm new password<span class="req" aria-hidden="true">*</span></label>
+          <div class="control"><svg class="i"><use href="#lock"/></svg><input id="rp-pass2" type="password"></div>
+        </div>
+        <button class="btn primary block" type="button"><svg class="i sm"><use href="#key-round"/></svg>Reset password</button>
+      </section>
+    </div>
+  </div>
+  <p class="note">Locally, reset emails are written to storage/logs/laravel.log (MAIL_MAILER=log), so the flow can be tested without a mail server.</p>
+</main>
+</body>
+</html>

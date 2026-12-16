@@ -20,9 +20,19 @@
         'Hard' => 'flame',
     ];
 
-    $colors = $type === 'category'
-        ? ($categoryColors[$value] ?? 'bg-yummy-background text-yummy-text')
-        : ($difficultyColors[$value] ?? 'bg-yummy-background text-yummy-text');
+    $roleColors = [
+        'Reader' => 'bg-role-reader-bg text-role-reader-text',
+        'Editor' => 'bg-role-editor-bg text-role-editor-text',
+        'Admin' => 'bg-role-admin-bg text-role-admin-text',
+    ];
+
+    $palette = match ($type) {
+        'category' => $categoryColors,
+        'role' => $roleColors,
+        default => $difficultyColors,
+    };
+
+    $colors = $palette[$value] ?? 'bg-yummy-background text-yummy-text';
 @endphp
 
 <span {{ $attributes->class(['inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold', $colors]) }}>

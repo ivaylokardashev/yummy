@@ -15,7 +15,7 @@ class RecipeSchemaTest extends TestCase
         $this->assertTrue(Schema::hasTable('recipes'));
 
         $this->assertSame(
-            ['id', 'title', 'category', 'prep_time', 'difficulty', 'instructions', 'image', 'created_at', 'updated_at'],
+            ['id', 'title', 'category', 'prep_time', 'difficulty', 'instructions', 'image', 'created_at', 'updated_at', 'user_id'],
             array_column(Schema::getColumns('recipes'), 'name')
         );
     }

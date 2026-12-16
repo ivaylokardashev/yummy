@@ -33,6 +33,12 @@
     --color-difficulty-hard-bg: #fee2e2;
     --color-difficulty-hard-text: #991b1b;
 
+    --color-role-reader-bg: #f1f5f9;
+    --color-role-reader-text: #334155;
+    --color-role-editor-bg: #e9e3f8;
+    --color-role-editor-text: #44336b;
+    --color-role-admin-bg: #fce8c8;
+    --color-role-admin-text: #713f12;
     --color-feedback-success-bg: #ecfdf5;
     --color-feedback-success-border: #a7f3d0;
     --color-feedback-success-text: #065f46;

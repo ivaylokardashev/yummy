@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\RecipeFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Recipe extends Model
 {
@@ -38,6 +39,16 @@ class Recipe extends Model
         'instructions',
         'image',
     ];
+
+    /**
+     * Get the user who created the recipe.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
     /**
      * Get the attributes that should be cast.

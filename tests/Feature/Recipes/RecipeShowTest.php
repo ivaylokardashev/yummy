@@ -3,6 +3,7 @@
 namespace Tests\Feature\Recipes;
 
 use App\Models\Recipe;
+use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
@@ -12,6 +13,8 @@ class RecipeShowTest extends TestCase
 
     public function test_show_displays_the_recipe_details_and_actions(): void
     {
+        $this->actingAs(User::factory()->admin()->create());
+
         $recipe = Recipe::factory()->medium()->lunch()->create([
             'title' => 'Creamy Tuscan Pasta',
             'prep_time' => 25,

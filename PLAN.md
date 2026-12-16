@@ -149,3 +149,36 @@ Do not mark a feature complete until its tests have been written first, observed
 - [ ] Test editing an existing recipe and confirming updates persist; verify image replacement and preservation when no new image is uploaded.
 - [ ] Test the delete confirmation dialog and verify record removal, associated image cleanup, and flash notification.
 - [ ] Test navigating to a non-existent recipe URL (e.g., `/recipes/99999`) to verify graceful error handling.
+
+---
+
+## Phase 5: Accounts, Roles & Protected Recipe Management
+
+Roles: **Reader** (default for everyone who registers), **Editor** (adds and edits any recipe), **Admin** (everything, including deleting recipes and managing users). Guests can browse and read recipes.
+
+### Feature 5.1: Authentication with Laravel Fortify
+- [x] Install `laravel/fortify`; enable only `registration` and `resetPasswords`; redirect to `/recipes` after login.
+- [x] Blade views in Yummy style: log in, register, forgot password, reset password (`design/references/auth-and-header.html`).
+- [x] Login rate limiting (5 attempts per minute per email + IP).
+
+### Feature 5.2: Roles & Authorization
+- [x] `App\Enums\UserRole` and a new `add_role_to_users_table` migration (default `reader`); `role` is not mass assignable.
+- [x] New `add_user_id_to_recipes_table` migration; recipes record their author.
+- [x] `RecipePolicy`: everyone may view; editors and admins may create/update; only admins may delete.
+- [x] Create/edit/delete routes require login; Edit/Delete/Add buttons are shown only to permitted users.
+- [x] Header shows Log in/Register for guests and an account menu (name, email, role, Log out) for users.
+- [x] `AdminUserSeeder` with local accounts `admin@yummy.test`, `editor@yummy.test`, `reader@yummy.test` (password `password`).
+
+## Phase 6: Admin Area
+- [ ] `/admin/recipes` table for editors and admins (search, author, date, edit/delete actions).
+- [ ] `/admin/users` table for admins with a role selector; an admin cannot change their own role or demote the last admin.
+- [ ] `php artisan yummy:make-admin {email}` to promote an existing user.
+
+## Phase 7: Star Ratings
+- [ ] `ratings` table (one rating 1–5 per user per recipe); average and count on cards and the details page.
+
+## Phase 8: Comments
+- [ ] `comments` table; logged-in users comment; owners edit/delete their own; admins delete any.
+
+## Phase 9: Favorites
+- [ ] `favorites` table; heart toggle on cards and details; "My Favorites" page.

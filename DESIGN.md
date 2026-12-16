@@ -304,6 +304,40 @@ For multiple validation errors, show a concise heading and a readable list of er
 - Use a semantic dialog implementation, manage keyboard focus, support Escape where appropriate, and return focus to the trigger after closing.
 - Deletion must still be protected by server-side authorization/validation as appropriate; a client-side dialog is not a security control.
 
+### 4.12 Input with icon, help text and label aside (`x-ui.input`)
+
+`x-ui.input` accepts three optional additions, used by the account forms:
+
+- `icon` — a Lucide icon (16px, `text-yummy-muted`) inside the left edge of the control; the input gets `pl-10`.
+- `help` — muted helper text (`text-xs text-yummy-muted`) under the control, linked with `aria-describedby` (combined with the error id when invalid).
+- `aside` slot — a small action on the right of the label row, e.g. `Forgot password?` (`text-yummy-primary font-semibold`).
+- Password inputs never repopulate their value from old input.
+
+### 4.13 Auth card (`x-auth.card`)
+
+- Centered white card, `max-w-md`, `rounded-xl`, sand border, `shadow-card`, `p-6 sm:p-8`.
+- Yummy logo (48px high) above the heading on `sm` and up; hidden on mobile because the header already shows it.
+- Playfair Display heading (`text-[28px]`, centered) and a muted one-line subtitle.
+- Full-width primary submit button with a leading icon.
+- Optional footer, separated by a top border, with the alternate action (e.g. `New to Yummy? Create an account`).
+- Credential errors (login) show as an error alert at the top of the card plus the inline field error; other auth forms use inline errors only (the layout's error summary is turned off with `:error-summary="false"`).
+
+### 4.14 Account menu (`x-auth.user-menu`)
+
+- Pill-shaped trigger with a terracotta-on-cream initials avatar, the user's first name (hidden on mobile) and a `chevron-down` icon.
+- Native `<details>`/`<summary>` disclosure: keyboard accessible without JavaScript; `app.js` closes it on an outside click or Escape and returns focus to the trigger.
+- Panel: name, email, role badge, then a `Log out` button (`log-out` icon) that submits a POST form.
+
+### 4.15 Role badges
+
+Role badges reuse the badge pill (`x-ui.badge type="role"`):
+
+| Role | Background | Text | Token |
+|---|---|---|---|
+| Reader | `#F1F5F9` | `#334155` | `role-reader-*` |
+| Editor | `#E9E3F8` | `#44336B` | `role-editor-*` |
+| Admin | `#FCE8C8` | `#713F12` | `role-admin-*` |
+
 ---
 
 ## 5. Spacing, Shape and Elevation
@@ -393,6 +427,13 @@ Use **Lucide** outline icons consistently. Do not mix Lucide with Heroicons or e
 | View recipe | `eye` |
 | Upload image | `cloud-upload` or `image-plus` |
 | Change image | `image` |
+| Log in | `log-in` |
+| Log out | `log-out` |
+| Register / create account | `user-plus` |
+| Name field | `user` |
+| Email field / send email | `mail` |
+| Password field | `lock` |
+| Reset password | `key-round` |
 
 Inspect existing dependencies before installing Lucide. Use the appropriate Lucide integration for the existing Laravel and frontend setup.
 
@@ -543,6 +584,18 @@ Match the selected Edit Recipe mockup.
 - Show the recipe title in the confirmation message.
 - Require an explicit confirmation before submitting the delete action.
 - Ensure the dialog is usable with keyboard and assistive technology.
+
+### 9.6a Header by role and account pages
+
+Reference: `design/references/auth-and-header.html`.
+
+- **Guest header:** Home, `Log in` text link (`log-in` icon; icon-only with an accessible label on mobile) and a small primary `Register` button (`user-plus`).
+- **Reader header:** Home and the account menu. No `Add New Recipe`; recipe cards and details show View only.
+- **Editor / Admin header:** `Add New Recipe` plus the account menu. Edit actions are shown to editors and admins; Delete actions only to admins.
+- **Log in** (`auth/login.blade.php`): heading `Welcome back`, subtitle `Log in to rate, comment on and save your favorite recipes.`, Email, Password with `Forgot password?`, `Remember me`, `Log in` button, footer link to Register.
+- **Register** (`auth/register.blade.php`): heading `Join Yummy`, Name, Email, Password (help: `At least 8 characters.`), Confirm password, `Create account` button, footer link to Log in.
+- **Forgot password** (`auth/forgot-password.blade.php`): Email and `Email reset link`; success alert after sending; `Back to log in` footer.
+- **Reset password** (`auth/reset-password.blade.php`): Email (prefilled), New password, Confirm new password, `Reset password` (`key-round` icon).
 
 ### 9.7 Feedback states
 

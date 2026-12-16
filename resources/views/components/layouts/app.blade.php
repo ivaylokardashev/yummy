@@ -1,4 +1,4 @@
-@props(['title' => null])
+@props(['title' => null, 'errorSummary' => true])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
@@ -37,10 +37,24 @@
                     </a>
                 </nav>
 
-                <x-ui.button :href="route('recipes.create')" icon="plus" size="sm">
-                    <span class="hidden sm:inline">Add New Recipe</span>
-                    <span class="sm:hidden">Add Recipe</span>
-                </x-ui.button>
+                @can('create', App\Models\Recipe::class)
+                    <x-ui.button :href="route('recipes.create')" icon="plus" size="sm">
+                        <span class="hidden sm:inline">Add New Recipe</span>
+                        <span class="sm:hidden">Add Recipe</span>
+                    </x-ui.button>
+                @endcan
+
+                @auth
+                    <x-auth.user-menu :user="auth()->user()" />
+                @else
+                    <a href="{{ route('login') }}" aria-label="Log in"
+                        class="inline-flex items-center gap-1.5 rounded p-1 text-sm font-semibold text-yummy-text transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2">
+                        <x-ui.icon name="log-in" class="size-4.5" />
+                        <span class="hidden sm:inline">Log in</span>
+                    </a>
+
+                    <x-ui.button :href="route('register')" icon="user-plus" size="sm">Register</x-ui.button>
+                @endauth
             </div>
         </div>
     </header>
@@ -54,7 +68,7 @@
             <x-ui.alert variant="error" class="mb-6">{{ session('error') }}</x-ui.alert>
         @endif
 
-        @if ($errors->any())
+        @if ($errorSummary && $errors->any())
             <x-ui.alert variant="error" title="Please fix the following errors:" class="mb-6">
                 <ul class="list-inside list-disc space-y-1">
                     @foreach ($errors->all() as $error)

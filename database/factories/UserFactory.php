@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -31,6 +32,38 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Give the user the given role.
+     */
+    public function withRole(UserRole $role): static
+    {
+        return $this->state(fn (): array => ['role' => $role]);
+    }
+
+    /**
+     * Indicate that the user is a reader who may rate, comment and save favorites.
+     */
+    public function reader(): static
+    {
+        return $this->withRole(UserRole::Reader);
+    }
+
+    /**
+     * Indicate that the user is an editor who may add and edit recipes.
+     */
+    public function editor(): static
+    {
+        return $this->withRole(UserRole::Editor);
+    }
+
+    /**
+     * Indicate that the user is an administrator.
+     */
+    public function admin(): static
+    {
+        return $this->withRole(UserRole::Admin);
     }
 
     /**

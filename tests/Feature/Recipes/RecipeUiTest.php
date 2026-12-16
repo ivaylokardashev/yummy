@@ -3,6 +3,7 @@
 namespace Tests\Feature\Recipes;
 
 use App\Models\Recipe;
+use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
@@ -12,6 +13,8 @@ class RecipeUiTest extends TestCase
 
     public function test_shared_layout_shows_the_brand_logo_navigation_and_footer(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $this->get(route('recipes.index'))
             ->assertOk()
             ->assertSee('images/yummy-logo.png', false)
@@ -22,6 +25,8 @@ class RecipeUiTest extends TestCase
 
     public function test_success_flash_renders_as_a_dismissible_alert(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $this->followingRedirects()
             ->post(route('recipes.store'), [
                 'title' => 'Classic Berry Pancakes',
@@ -37,6 +42,8 @@ class RecipeUiTest extends TestCase
 
     public function test_validation_errors_render_a_summary_inline_messages_and_old_input(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $this->from(route('recipes.create'))->post(route('recipes.store'), [
             'title' => 'Classic Berry Pancakes',
             'category' => 'Breakfast',
@@ -56,6 +63,8 @@ class RecipeUiTest extends TestCase
 
     public function test_recipe_cards_expose_accessible_delete_dialogs(): void
     {
+        $this->actingAs(User::factory()->admin()->create());
+
         $recipe = Recipe::factory()->create(['title' => 'Creamy Tuscan Pasta']);
 
         $this->get(route('recipes.index'))
@@ -71,6 +80,8 @@ class RecipeUiTest extends TestCase
 
     public function test_create_form_supports_image_uploads_and_lists_required_metadata(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $this->get(route('recipes.create'))
             ->assertOk()
             ->assertSee('enctype="multipart/form-data"', false)
@@ -83,6 +94,8 @@ class RecipeUiTest extends TestCase
 
     public function test_edit_form_shows_the_current_image_and_change_action(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $recipe = Recipe::factory()->withImage('recipes/current.jpg')->create();
 
         $this->get(route('recipes.edit', $recipe))

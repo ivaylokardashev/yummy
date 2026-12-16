@@ -8,6 +8,7 @@ use App\Models\Recipe;
 use App\Services\RecipeImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class RecipeController extends Controller
@@ -42,6 +43,8 @@ class RecipeController extends Controller
      */
     public function create(): View
     {
+        Gate::authorize('create', Recipe::class);
+
         return view('recipes.create');
     }
 
@@ -56,7 +59,7 @@ class RecipeController extends Controller
             $validated['image'] = $images->store($request->file('image'));
         }
 
-        Recipe::create($validated);
+        $request->user()->recipes()->create($validated);
 
         return redirect()
             ->route('recipes.index')
@@ -76,6 +79,8 @@ class RecipeController extends Controller
      */
     public function edit(Recipe $recipe): View
     {
+        Gate::authorize('update', $recipe);
+
         return view('recipes.edit', ['recipe' => $recipe]);
     }
 
@@ -102,6 +107,8 @@ class RecipeController extends Controller
      */
     public function destroy(Recipe $recipe, RecipeImageService $images): RedirectResponse
     {
+        Gate::authorize('delete', $recipe);
+
         $images->delete($recipe->image);
 
         $recipe->delete();

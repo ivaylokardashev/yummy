@@ -3,6 +3,7 @@
 namespace Tests\Feature\Recipes;
 
 use App\Models\Recipe;
+use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -14,6 +15,8 @@ class RecipeUpdateTest extends TestCase
 
     public function test_recipe_is_updated_and_redirects_to_the_recipe_with_a_success_message(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $recipe = Recipe::factory()->easy()->breakfast()->create([
             'title' => 'Old Pancakes',
             'prep_time' => 20,
@@ -40,6 +43,8 @@ class RecipeUpdateTest extends TestCase
 
     public function test_existing_image_is_preserved_when_no_replacement_is_uploaded(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         Storage::fake('public');
         Storage::disk('public')->put('recipes/current.jpg', 'image contents');
 
@@ -59,6 +64,8 @@ class RecipeUpdateTest extends TestCase
 
     public function test_replacement_image_is_stored_and_the_old_image_is_deleted(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         Storage::fake('public');
         Storage::disk('public')->put('recipes/current.jpg', 'image contents');
 
@@ -82,6 +89,8 @@ class RecipeUpdateTest extends TestCase
 
     public function test_invalid_update_is_rejected_and_keeps_the_existing_recipe(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $recipe = Recipe::factory()->create(['title' => 'Original Title']);
         $originalUpdatedAt = $recipe->updated_at;
 
@@ -100,6 +109,8 @@ class RecipeUpdateTest extends TestCase
 
     public function test_update_returns_not_found_for_a_missing_recipe(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $this->put(route('recipes.update', 99999), [
             'title' => 'Updated Title',
             'category' => 'Dinner',

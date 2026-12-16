@@ -3,6 +3,7 @@
 namespace Tests\Feature\Recipes;
 
 use App\Models\Recipe;
+use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -13,6 +14,8 @@ class RecipeEditTest extends TestCase
 
     public function test_edit_renders_the_form_prepopulated_with_the_recipe(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         Storage::fake('public');
         Storage::disk('public')->put('recipes/current.jpg', 'image contents');
 
@@ -39,6 +42,8 @@ class RecipeEditTest extends TestCase
 
     public function test_edit_returns_not_found_for_a_missing_recipe(): void
     {
+        $this->actingAs(User::factory()->editor()->create());
+
         $this->get(route('recipes.edit', 99999))->assertNotFound();
     }
 }

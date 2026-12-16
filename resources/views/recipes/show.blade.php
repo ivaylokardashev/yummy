@@ -43,16 +43,22 @@
         </p>
 
         <div class="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-yummy-border pt-6">
-            <x-ui.button :href="route('recipes.edit', $recipe)" icon="pencil">
-                Edit Recipe
-            </x-ui.button>
+            @can('update', $recipe)
+                <x-ui.button :href="route('recipes.edit', $recipe)" icon="pencil">
+                    Edit Recipe
+                </x-ui.button>
+            @endcan
 
-            <x-ui.button type="button" variant="danger" icon="trash-2" data-dialog-target="{{ $dialogId }}">
-                Delete Recipe
-            </x-ui.button>
+            @can('delete', $recipe)
+                <x-ui.button type="button" variant="danger" icon="trash-2" data-dialog-target="{{ $dialogId }}">
+                    Delete Recipe
+                </x-ui.button>
+            @endcan
         </div>
     </div>
 
-    <x-ui.confirm-dialog :id="$dialogId" :title="$recipe->title" :action="route('recipes.destroy', $recipe)"
-        confirm-label="Delete Recipe" />
+    @can('delete', $recipe)
+        <x-ui.confirm-dialog :id="$dialogId" :title="$recipe->title" :action="route('recipes.destroy', $recipe)"
+            confirm-label="Delete Recipe" />
+    @endcan
 </x-layouts.app>
