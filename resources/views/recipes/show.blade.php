@@ -23,10 +23,14 @@
             {{ $recipe->title }}
         </h1>
 
-        <p class="mt-3 flex items-center gap-2 text-sm font-medium text-yummy-muted">
-            <x-ui.icon name="clock" class="size-4 text-yummy-primary" />
-            {{ $recipe->prep_time }} {{ Str::plural('min', $recipe->prep_time) }}
-        </p>
+        <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p class="flex items-center gap-2 text-sm font-medium text-yummy-muted">
+                <x-ui.icon name="clock" class="size-4 text-yummy-primary" />
+                {{ $recipe->prep_time }} {{ Str::plural('min', $recipe->prep_time) }}
+            </p>
+
+            <x-recipes.rating-summary :average="$recipe->ratings_avg_score" :count="$recipe->ratings_count" size="lg" />
+        </div>
 
         <section aria-labelledby="instructions-heading" class="mt-8 rounded-xl border border-yummy-border bg-white p-5 shadow-card sm:p-7">
             <h2 id="instructions-heading" class="font-display text-2xl font-bold text-yummy-text">Instructions</h2>
@@ -35,6 +39,8 @@
                 {!! nl2br(e($recipe->instructions)) !!}
             </div>
         </section>
+
+        <x-recipes.rating-panel :recipe="$recipe" :user-score="$userScore" />
 
         <p class="mt-4 text-xs text-yummy-muted">
             Created {{ $recipe->created_at->format('M j, Y') }}

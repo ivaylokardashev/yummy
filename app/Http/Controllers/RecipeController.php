@@ -22,6 +22,8 @@ class RecipeController extends Controller
         $category = $request->string('category')->toString();
 
         $recipes = Recipe::query()
+            ->withAvg('ratings', 'score')
+            ->withCount('ratings')
             ->when($search !== '', fn ($query) => $query->where('title', 'like', "%{$search}%"))
             ->when(
                 in_array($category, Recipe::CATEGORIES, true),
@@ -69,9 +71,14 @@ class RecipeController extends Controller
     /**
      * Display the specified recipe.
      */
-    public function show(Recipe $recipe): View
+    public function show(Request $request, Recipe $recipe): View
     {
-        return view('recipes.show', ['recipe' => $recipe]);
+        $recipe->loadAvg('ratings', 'score')->loadCount('ratings');
+
+        return view('recipes.show', [
+            'recipe' => $recipe,
+            'userScore' => $request->user()?->ratings()->whereBelongsTo($recipe)->value('score'),
+        ]);
     }
 
     /**

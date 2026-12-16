@@ -360,6 +360,23 @@ Role badges reuse the badge pill (`x-ui.badge type="role"`):
 - Role form: one small form per user row (`PATCH`), a compact select with a visually hidden `Role for {name}` label and a neutral small `Save` button (`check`). Works without JavaScript.
 - The signed-in admin's row shows a `You` pill and the muted text `You can't change your own role.` instead of a form.
 
+### 4.19 Rating summary (`x-recipes.rating-summary`)
+
+- Five Lucide `star` icons: filled terracotta (`fill-current text-yummy-primary`) up to the average rounded to the nearest half (a half star is a filled star clipped to 50% over an empty one); empty stars use the `star-empty` token (`#D6CFC4`).
+- Average to one decimal in `text-yummy-text font-semibold`, then the count: `(12)` on cards (`size="sm"`, 16px stars) or `· 12 ratings` on the details page (`size="lg"`, 20px stars).
+- One accessible label for the whole summary: `role="img"` with `aria-label="Rated 4.5 out of 5 from 12 ratings"`.
+- No ratings: empty stars (decorative) and the muted text `No ratings yet`.
+
+### 4.20 Rating panel and star input (`x-recipes.rating-panel`)
+
+- White panel (`rounded-xl`, border, `shadow-card`) titled `Rate this recipe` (Playfair, 24px), `id="rate"` with `scroll-mt-24` so the sticky header does not cover it.
+- Star input: a `<fieldset>` with a visually hidden `Your rating` legend and five visually hidden radio buttons in natural 1→5 order, each with a star label announced as `1 star` … `5 stars`. Works without JavaScript; arrow keys move between stars.
+- Styling lives in `resources/css/app.css` (`.star-input`): the checked star and those before it are filled (`:has()`), hovering previews up to the pointer, keyboard focus shows a terracotta outline. Stars are 32px (36px on mobile).
+- Not rated yet: subtitle `Tried it? Let others know how it turned out.` and a primary `Save rating` button (`check`).
+- Rated: a cream pill `Your rating: 4 stars` (filled star), the user's star preselected, `Update rating`, and a muted `Remove my rating` text button (`x`, red on hover) in its own DELETE form.
+- Guest: a muted line `Log in to rate this recipe and help other cooks.` and a neutral small `Log in to rate` button (`log-in`) that returns to `#rate` after logging in.
+- Validation: inline error `Choose a rating from 1 to 5 stars.` under the stars (`circle-alert`), linked to the fieldset with `aria-describedby`.
+
 ---
 
 ## 5. Spacing, Shape and Elevation
@@ -462,6 +479,9 @@ Use **Lucide** outline icons consistently. Do not mix Lucide with Heroicons or e
 | Users / admin users tab | `users` |
 | No search results | `search-x` |
 | Save role | `check` |
+| Rating stars / your rating | `star` (filled with `fill-current` when active) |
+| Save / update rating | `check` |
+| Remove my rating | `x` |
 
 Inspect existing dependencies before installing Lucide. Use the appropriate Lucide integration for the existing Laravel and frontend setup.
 
@@ -634,6 +654,14 @@ Reference: `design/references/admin-area.html`.
 - **Recipes tab:** search by title + `Add New Recipe`; table columns Recipe (thumbnail, title, prep time), Category, Difficulty, Author (`—` when none), Updated, Actions (View, Edit, Delete — Delete on every row for admins, on their own recipes for editors). Deleting from here returns to the same admin page.
 - **Users tab:** search by name or email, role filter (`All roles`, Reader, Editor, Admin) and `Filter`; columns User (avatar, name, email), Role, Recipes, Joined, Change role.
 - Success and error flashes use the standard alerts (e.g. `Maria Cook is now an Editor.`, `You cannot change your own role.`).
+
+### 9.6c Star ratings — recipe cards and `recipes/show.blade.php`
+
+Reference: `design/references/recipe-rating.html`.
+
+- **Cards:** the rating summary sits between the title and the prep time.
+- **Details:** the summary (large) sits beside the prep time; the rating panel follows the Instructions section.
+- Any signed-in user (reader, editor or admin) may rate; one rating per user per recipe, saving again replaces it. Flash messages: `Thanks! You rated this recipe 4 stars.` and `Your rating was removed.`
 
 ### 9.7 Feedback states
 

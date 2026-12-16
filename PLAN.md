@@ -176,7 +176,8 @@ Roles: **Reader** (default for everyone who registers), **Editor** (adds and edi
 - [x] `php artisan yummy:make-admin {email}` to promote an existing user.
 
 ## Phase 7: Star Ratings
-- [ ] `ratings` table (one rating 1–5 per user per recipe); average and count on cards and the details page.
+- [x] `ratings` table (one rating 1–5 per user per recipe); average and count on cards and the details page.
+- [x] Any signed-in user rates, changes or removes their own rating; guests are invited to log in and return to the rating panel.
 
 ## Phase 8: Comments
 - [ ] `comments` table; logged-in users comment; owners edit/delete their own; admins delete any.

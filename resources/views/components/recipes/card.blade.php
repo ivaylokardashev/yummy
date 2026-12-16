@@ -22,6 +22,8 @@
             </a>
         </h3>
 
+        <x-recipes.rating-summary :average="$recipe->ratings_avg_score" :count="$recipe->ratings_count" />
+
         <p class="flex items-center gap-2 text-sm text-yummy-muted">
             <x-ui.icon name="clock" class="size-4 text-yummy-primary" />
             {{ $recipe->prep_time }} {{ Str::plural('min', $recipe->prep_time) }}

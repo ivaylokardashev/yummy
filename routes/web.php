@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\RecipeController as AdminRecipeController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\RecipeRatingController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/recipes');
@@ -14,6 +15,10 @@ Route::redirect('/', '/recipes');
  */
 Route::middleware('auth')->group(function () {
     Route::resource('recipes', RecipeController::class)->except(['index', 'show']);
+
+    Route::get('recipes/{recipe}/rate', [RecipeRatingController::class, 'create'])->name('recipes.rate');
+    Route::put('recipes/{recipe}/rating', [RecipeRatingController::class, 'update'])->name('recipes.rating.update');
+    Route::delete('recipes/{recipe}/rating', [RecipeRatingController::class, 'destroy'])->name('recipes.rating.destroy');
 });
 
 Route::resource('recipes', RecipeController::class)->only(['index', 'show']);

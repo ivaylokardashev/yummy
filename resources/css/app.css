@@ -46,8 +46,43 @@
     --color-feedback-error-border: #fca5a5;
     --color-feedback-error-text: #b91c1c;
 
+    --color-star-empty: #d6cfc4;
+
     --shadow-card: 0 2px 8px rgba(30, 41, 59, 0.05);
     --shadow-card-hover: 0 8px 20px rgba(30, 41, 59, 0.08);
+}
+
+/*
+ * Star rating input (x-recipes.rating-panel): a radio group in natural 1–5 order.
+ * The checked star and every star before it are filled; hovering previews up to the pointer.
+ */
+.star-input label {
+    color: var(--color-star-empty);
+}
+
+.star-input input:checked + label,
+.star-input label:has(~ input:checked),
+.star-input:hover label {
+    color: var(--color-yummy-primary);
+}
+
+.star-input input:checked + label svg,
+.star-input label:has(~ input:checked) svg,
+.star-input:hover label svg {
+    fill: currentColor;
+}
+
+.star-input:hover label:hover ~ label {
+    color: var(--color-star-empty);
+}
+
+.star-input:hover label:hover ~ label svg {
+    fill: none;
+}
+
+.star-input input:focus-visible + label {
+    outline: 2px solid var(--color-yummy-primary);
+    outline-offset: 2px;
 }
 
 dialog::backdrop {
