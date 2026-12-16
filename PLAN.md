@@ -184,4 +184,5 @@ Roles: **Reader** (default for everyone who registers), **Editor** (adds and edi
 - [x] Comments on the details page: newest first, 10 per page, in-place editing, guests invited to log in (`design/references/recipe-comments.html`).
 
 ## Phase 9: Favorites
-- [ ] `favorites` table; heart toggle on cards and details; "My Favorites" page.
+- [x] `favorites` table; heart toggle on cards and details; "My Favorites" page (`design/references/favorites.html`).
+- [x] Guests see the heart and are asked to log in; each user sees only their own favorites.

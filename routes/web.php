@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\RecipeController as AdminRecipeController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\RecipeRatingController;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,11 @@ Route::middleware('auth')->group(function () {
 
     Route::get('recipes/{recipe}/comment', [CommentController::class, 'create'])->name('recipes.comment');
     Route::resource('recipes.comments', CommentController::class)->shallow()->only(['store', 'update', 'destroy']);
+
+    Route::get('favorites', [FavoriteController::class, 'index'])->name('favorites.index');
+    Route::get('recipes/{recipe}/save', [FavoriteController::class, 'create'])->name('recipes.save');
+    Route::post('recipes/{recipe}/favorite', [FavoriteController::class, 'store'])->name('recipes.favorite.store');
+    Route::delete('recipes/{recipe}/favorite', [FavoriteController::class, 'destroy'])->name('recipes.favorite.destroy');
 });
 
 Route::resource('recipes', RecipeController::class)->only(['index', 'show']);

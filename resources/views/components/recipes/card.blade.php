@@ -5,9 +5,14 @@
     $dialogId = 'delete-recipe-'.$recipe->id;
 @endphp
 
-<article class="flex flex-col overflow-hidden rounded-xl border border-yummy-border bg-white shadow-card transition-shadow hover:shadow-card-hover">
-    <img src="{{ $imageUrl }}" alt="{{ $recipe->title }}" loading="lazy"
-        class="aspect-[4/3] w-full object-cover" />
+<article id="recipe-{{ $recipe->id }}"
+    class="flex scroll-mt-24 flex-col overflow-hidden rounded-xl border border-yummy-border bg-white shadow-card transition-shadow hover:shadow-card-hover">
+    <div class="relative">
+        <img src="{{ $imageUrl }}" alt="{{ $recipe->title }}" loading="lazy"
+            class="aspect-[4/3] w-full object-cover" />
+
+        <x-recipes.favorite-button :recipe="$recipe" :is-favorite="(bool) $recipe->is_favorite" class="absolute right-3 top-3" />
+    </div>
 
     <div class="flex flex-1 flex-col gap-3 p-4">
         <div class="flex flex-wrap gap-2">

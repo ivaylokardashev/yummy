@@ -14,9 +14,13 @@
         <img src="{{ $imageUrl }}" alt="{{ $recipe->title }}"
             class="mt-4 aspect-[16/9] w-full rounded-xl border border-yummy-border object-cover shadow-card" />
 
-        <div class="mt-5 flex flex-wrap gap-2">
-            <x-ui.badge type="category" :value="$recipe->category" />
-            <x-ui.badge type="difficulty" :value="$recipe->difficulty" />
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+                <x-ui.badge type="category" :value="$recipe->category" />
+                <x-ui.badge type="difficulty" :value="$recipe->difficulty" />
+            </div>
+
+            <x-recipes.favorite-button :recipe="$recipe" :is-favorite="$isFavorite" variant="pill" />
         </div>
 
         <h1 class="mt-3 font-display text-[32px] font-bold leading-[1.15] text-yummy-text sm:text-[40px]">

@@ -29,7 +29,7 @@
             @endphp
 
             <div class="flex items-center gap-2 sm:gap-6">
-                <nav aria-label="Main navigation" class="hidden items-center gap-6 sm:flex">
+                <nav aria-label="Main navigation" class="hidden items-center gap-6 md:flex">
                     <a href="{{ route('recipes.index') }}"
                         @if (request()->routeIs('recipes.index')) aria-current="page" @endif
                         @class([
@@ -39,6 +39,19 @@
                         ])>
                         Home
                     </a>
+
+                    @auth
+                        <a href="{{ route('favorites.index') }}"
+                            @if (request()->routeIs('favorites.*')) aria-current="page" @endif
+                            @class([
+                                'inline-flex items-center gap-1.5 rounded text-sm font-semibold leading-5 transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2',
+                                'text-yummy-primary' => request()->routeIs('favorites.*'),
+                                'text-yummy-muted' => ! request()->routeIs('favorites.*'),
+                            ])>
+                            <x-ui.icon name="heart" class="size-4" />
+                            Favorites
+                        </a>
+                    @endauth
 
                     @can('access-admin')
                         <a href="{{ route('admin.recipes.index') }}"
@@ -54,11 +67,23 @@
                     @endcan
                 </nav>
 
+                @auth
+                    <a href="{{ route('favorites.index') }}" aria-label="Favorites"
+                        @if (request()->routeIs('favorites.*')) aria-current="page" @endif
+                        @class([
+                            'rounded p-1 transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2 md:hidden',
+                            'text-yummy-primary' => request()->routeIs('favorites.*'),
+                            'text-yummy-muted' => ! request()->routeIs('favorites.*'),
+                        ])>
+                        <x-ui.icon name="heart" class="size-5" />
+                    </a>
+                @endauth
+
                 @can('access-admin')
                     <a href="{{ route('admin.recipes.index') }}" aria-label="{{ $staffAreaLabel }}"
                         @if (request()->routeIs('admin.*')) aria-current="page" @endif
                         @class([
-                            'rounded p-1 transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2 sm:hidden',
+                            'rounded p-1 transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2 md:hidden',
                             'text-yummy-primary' => request()->routeIs('admin.*'),
                             'text-yummy-muted' => ! request()->routeIs('admin.*'),
                         ])>

@@ -24,6 +24,7 @@ class RecipeController extends Controller
         $recipes = Recipe::query()
             ->withAvg('ratings', 'score')
             ->withCount('ratings')
+            ->withFavoriteFlagFor($request->user())
             ->when($search !== '', fn ($query) => $query->where('title', 'like', "%{$search}%"))
             ->when(
                 in_array($category, Recipe::CATEGORIES, true),
@@ -86,6 +87,7 @@ class RecipeController extends Controller
         return view('recipes.show', [
             'recipe' => $recipe,
             'userScore' => $request->user()?->ratings()->whereBelongsTo($recipe)->value('score'),
+            'isFavorite' => $request->user()?->favoriteRecipes()->whereKey($recipe->id)->exists() ?? false,
             'comments' => $comments,
             'editingCommentId' => $editingComment && $request->user()?->can('update', $editingComment)
                 ? $editingComment->id

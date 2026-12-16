@@ -389,6 +389,13 @@ Role badges reuse the badge pill (`x-ui.badge type="role"`):
 - **Empty:** cream circle with `message-circle`, `No comments yet` (Playfair, 20px) and `Be the first to share a tip or how it turned out.`
 - **Validation:** inline errors under the textarea (`Please write a comment before posting.`, `Comments can be up to 1,000 characters.`); edit errors use their own error bag so they show only on the comment being edited.
 
+### 4.22 Favorite button (`x-recipes.favorite-button`)
+
+- `variant="icon"` (recipe cards): 40px round white button (`bg-white/90`, soft shadow) in the photo's top-right corner. Outline `heart` = not saved; filled terracotta heart (`fill-current text-yummy-primary`) = saved.
+- `variant="pill"` (details page, beside the badges): rounded-full bordered button `Save to favorites`; saved state is cream (`#FBF3EA`, border `#F2D3C6`) with a filled heart and the text `Saved`.
+- Signed in: a small POST/DELETE form whose button has `aria-pressed` and a label naming the recipe (`Save Grilled Steak to favorites` / `Remove Grilled Steak from favorites`). Guests get a link with the same label that sends them to log in and back to the recipe.
+- After toggling, the user returns to the same page at the card (`#recipe-{id}`, cards use `scroll-mt-24`) with `Saved to your favorites.` / `Removed from your favorites.`
+
 ---
 
 ## 5. Spacing, Shape and Elevation
@@ -496,6 +503,8 @@ Use **Lucide** outline icons consistently. Do not mix Lucide with Heroicons or e
 | Remove my rating | `x` |
 | Comments / comment count | `message-circle` |
 | Post comment | `send` |
+| Favorites / save recipe | `heart` (filled with `fill-current` when saved) |
+| Browse recipes | `book-open` |
 
 Inspect existing dependencies before installing Lucide. Use the appropriate Lucide integration for the existing Laravel and frontend setup.
 
@@ -685,6 +694,14 @@ Reference: `design/references/recipe-comments.html`.
 - The comments section follows the rating panel.
 - Any signed-in user may comment; only the author may edit; the author or an admin may delete. Editors have no extra comment rights.
 - Flash messages: `Your comment was posted.`, `Your comment was updated.`, `The comment was deleted.`
+
+### 9.6e Favorites — cards, `recipes/show.blade.php`, `favorites/index.blade.php`
+
+Reference: `design/references/favorites.html`.
+
+- **Header:** signed-in users see a `Favorites` nav link (`heart`) after Home; below `md` it is an icon-only link labelled `Favorites`. The text nav (Home, Favorites, Admin/Editor) shows from `md` up so the header does not overflow on small tablets.
+- **My Favorites** (`/favorites`, signed in only): heading `My Favorites`, subtitle `Recipes you've saved to cook again.`, count `N saved recipes`, the standard recipe card grid (most recently saved first, 9 per page). Empty state: `heart` in a cream circle, `No favorites yet`, `Tap the heart on any recipe to save it here.` and a primary `Browse recipes` button.
+- Each user sees only their own favorites; saving twice keeps one favorite.
 
 ### 9.7 Feedback states
 

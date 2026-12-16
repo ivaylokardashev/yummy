@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Database\Factories\RecipeFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Recipe extends Model
@@ -69,6 +72,31 @@ class Recipe extends Model
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class);
+    }
+
+    /**
+     * Get the users who saved the recipe as a favorite.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function favoritedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
+
+    /**
+     * Add an `is_favorite` flag telling whether the given user saved each recipe.
+     *
+     * @param  Builder<Recipe>  $query
+     */
+    #[Scope]
+    protected function withFavoriteFlagFor(Builder $query, ?User $user): void
+    {
+        if ($user === null) {
+            return;
+        }
+
+        $query->withExists(['favoritedBy as is_favorite' => fn (Builder $query) => $query->whereKey($user->id)]);
     }
 
     /**
