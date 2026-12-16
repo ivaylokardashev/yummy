@@ -144,7 +144,7 @@ function wireUserMenus() {
         return;
     }
 
-    document.addEventListener(click, (event) => {
+    document.addEventListener('click', (event) => {
         menus.forEach((menu) => {
             if (menu.open && !menu.contains(event.target)) {
                 menu.open = false;
@@ -152,21 +152,21 @@ function wireUserMenus() {
         });
     });
 
-    document.addEventListener(keydown, (event) => {
-        if (event.key !== Escape) {
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') {
             return;
         }
 
         menus.forEach((menu) => {
             if (menu.open) {
                 menu.open = false;
-                menu.querySelector(summary)?.focus();
+                menu.querySelector('summary')?.focus();
             }
         });
     });
 }
 
-document.addEventListener(DOMContentLoaded, () => {
+document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll(DISMISS_ALERT_SELECTOR).forEach((button) => {
         button.addEventListener('click', () => dismissAlert(button));
     });
