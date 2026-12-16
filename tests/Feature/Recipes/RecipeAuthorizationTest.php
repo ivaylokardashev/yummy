@@ -46,15 +46,39 @@ class RecipeAuthorizationTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_editor_is_forbidden_from_deleting_a_recipe(): void
+    public function test_editor_is_forbidden_from_deleting_another_editors_recipe(): void
     {
-        $recipe = Recipe::factory()->create();
+        $recipe = Recipe::factory()->for(User::factory()->editor(), 'author')->create();
 
         $this->actingAs(User::factory()->editor()->create())
             ->delete(route('recipes.destroy', $recipe))
             ->assertForbidden();
 
         $this->assertModelExists($recipe);
+    }
+
+    public function test_editor_is_forbidden_from_deleting_a_recipe_without_an_author(): void
+    {
+        $recipe = Recipe::factory()->create(['user_id' => null]);
+
+        $this->actingAs(User::factory()->editor()->create())
+            ->delete(route('recipes.destroy', $recipe))
+            ->assertForbidden();
+
+        $this->assertModelExists($recipe);
+    }
+
+    public function test_editor_deletes_their_own_recipe(): void
+    {
+        $editor = User::factory()->editor()->create();
+        $recipe = Recipe::factory()->for($editor, 'author')->create();
+
+        $this->actingAs($editor)
+            ->delete(route('recipes.destroy', $recipe))
+            ->assertRedirect(route('recipes.index'))
+            ->assertSessionHas('success', 'Recipe deleted successfully.');
+
+        $this->assertModelMissing($recipe);
     }
 
     public function test_editor_creates_a_recipe_recorded_as_its_author(): void
@@ -84,9 +108,9 @@ class RecipeAuthorizationTest extends TestCase
             ->assertDontSee('Delete Recipe');
     }
 
-    public function test_editor_sees_edit_but_not_delete_actions(): void
+    public function test_editor_sees_edit_but_not_delete_actions_on_another_editors_recipe(): void
     {
-        $recipe = Recipe::factory()->create();
+        $recipe = Recipe::factory()->for(User::factory()->editor(), 'author')->create();
 
         $this->actingAs(User::factory()->editor()->create());
 
@@ -100,6 +124,26 @@ class RecipeAuthorizationTest extends TestCase
             ->assertOk()
             ->assertSee('Edit Recipe')
             ->assertDontSee('Delete Recipe');
+    }
+
+    public function test_editor_sees_delete_actions_on_their_own_recipe(): void
+    {
+        $editor = User::factory()->editor()->create();
+        $recipe = Recipe::factory()->for($editor, 'author')->create();
+
+        $this->actingAs($editor);
+
+        $this->get(route('recipes.index'))
+            ->assertOk()
+            ->assertSee('data-dialog-target="delete-recipe-'.$recipe->id.'"', false);
+
+        $this->get(route('recipes.show', $recipe))
+            ->assertOk()
+            ->assertSee('Delete Recipe');
+
+        $this->get(route('admin.recipes.index'))
+            ->assertOk()
+            ->assertSee('aria-label="Delete '.$recipe->title.'"', false);
     }
 
     public function test_guest_empty_catalog_does_not_offer_to_add_a_recipe(): void

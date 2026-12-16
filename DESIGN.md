@@ -619,7 +619,7 @@ Reference: `design/references/auth-and-header.html`.
 
 - **Guest header:** Home, `Log in` text link (`log-in` icon; icon-only with an accessible label on mobile) and a small primary `Register` button (`user-plus`).
 - **Reader header:** Home and the account menu. No `Add New Recipe`; recipe cards and details show View only.
-- **Editor / Admin header:** `Add New Recipe` plus the account menu. Edit actions are shown to editors and admins; Delete actions only to admins.
+- **Editor / Admin header:** `Add New Recipe` plus the account menu. Edit actions are shown to editors and admins on every recipe. Delete actions are shown to admins on every recipe and to editors only on recipes they wrote (recipes with no author are admin-only).
 - **Log in** (`auth/login.blade.php`): heading `Welcome back`, subtitle `Log in to rate, comment on and save your favorite recipes.`, Email, Password with `Forgot password?`, `Remember me`, `Log in` button, footer link to Register.
 - **Register** (`auth/register.blade.php`): heading `Join Yummy`, Name, Email, Password (help: `At least 8 characters.`), Confirm password, `Create account` button, footer link to Log in.
 - **Forgot password** (`auth/forgot-password.blade.php`): Email and `Email reset link`; success alert after sending; `Back to log in` footer.
@@ -631,7 +631,7 @@ Reference: `design/references/admin-area.html`.
 
 - **Header link:** admins see an `Admin` nav link (`shield-check`), editors see `Editor` (`settings`), after Home and active on any `admin.*` page; on mobile it is an icon-only link labelled `Admin` / `Editor`.
 - **`/admin`** redirects to `/admin/recipes`. Guests are sent to log in; readers get 403; `/admin/users` is admin-only (403 for editors).
-- **Recipes tab:** search by title + `Add New Recipe`; table columns Recipe (thumbnail, title, prep time), Category, Difficulty, Author (`—` when none), Updated, Actions (View, Edit, Delete — Delete for admins only). Deleting from here returns to the same admin page.
+- **Recipes tab:** search by title + `Add New Recipe`; table columns Recipe (thumbnail, title, prep time), Category, Difficulty, Author (`—` when none), Updated, Actions (View, Edit, Delete — Delete on every row for admins, on their own recipes for editors). Deleting from here returns to the same admin page.
 - **Users tab:** search by name or email, role filter (`All roles`, Reader, Editor, Admin) and `Filter`; columns User (avatar, name, email), Role, Recipes, Joined, Change role.
 - Success and error flashes use the standard alerts (e.g. `Maria Cook is now an Editor.`, `You cannot change your own role.`).
 

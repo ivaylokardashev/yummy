@@ -6,11 +6,14 @@ use App\Enums\UserRole;
 use App\Models\Recipe;
 use App\Models\User;
 use App\Policies\RecipePolicy;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class RecipePolicyTest extends TestCase
 {
+    use LazilyRefreshDatabase;
+
     /**
      * @return array<string, array{0: UserRole|null, 1: bool, 2: bool, 3: bool}>
      */
@@ -36,5 +39,25 @@ class RecipePolicyTest extends TestCase
         $this->assertSame($canCreate, $user !== null && $policy->create($user));
         $this->assertSame($canUpdate, $user !== null && $policy->update($user, $recipe));
         $this->assertSame($canDelete, $user !== null && $policy->delete($user, $recipe));
+    }
+
+    public function test_editor_may_delete_only_their_own_recipe(): void
+    {
+        $policy = new RecipePolicy;
+        $editor = User::factory()->editor()->create();
+        $ownRecipe = Recipe::factory()->for($editor, 'author')->create();
+        $otherEditorsRecipe = Recipe::factory()->for(User::factory()->editor(), 'author')->create();
+
+        $this->assertTrue($policy->delete($editor, $ownRecipe));
+        $this->assertFalse($policy->delete($editor, $otherEditorsRecipe));
+    }
+
+    public function test_reader_may_not_delete_a_recipe_they_wrote_before_losing_the_editor_role(): void
+    {
+        $policy = new RecipePolicy;
+        $reader = User::factory()->reader()->create();
+        $recipe = Recipe::factory()->for($reader, 'author')->create();
+
+        $this->assertFalse($policy->delete($reader, $recipe));
     }
 }

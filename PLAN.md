@@ -154,7 +154,7 @@ Do not mark a feature complete until its tests have been written first, observed
 
 ## Phase 5: Accounts, Roles & Protected Recipe Management
 
-Roles: **Reader** (default for everyone who registers), **Editor** (adds and edits any recipe), **Admin** (everything, including deleting recipes and managing users). Guests can browse and read recipes.
+Roles: **Reader** (default for everyone who registers), **Editor** (adds and edits any recipe, deletes only their own), **Admin** (everything, including deleting any recipe and managing users). Guests can browse and read recipes.
 
 ### Feature 5.1: Authentication with Laravel Fortify
 - [x] Install `laravel/fortify`; enable only `registration` and `resetPasswords`; redirect to `/recipes` after login.
@@ -164,7 +164,8 @@ Roles: **Reader** (default for everyone who registers), **Editor** (adds and edi
 ### Feature 5.2: Roles & Authorization
 - [x] `App\Enums\UserRole` and a new `add_role_to_users_table` migration (default `reader`); `role` is not mass assignable.
 - [x] New `add_user_id_to_recipes_table` migration; recipes record their author.
-- [x] `RecipePolicy`: everyone may view; editors and admins may create/update; only admins may delete.
+- [x] `RecipePolicy`: everyone may view; editors and admins may create/update; admins may delete any recipe.
+- [x] Editors may delete the recipes they wrote, but not other editors' recipes or recipes without an author; Delete buttons follow the policy.
 - [x] Create/edit/delete routes require login; Edit/Delete/Add buttons are shown only to permitted users.
 - [x] Header shows Log in/Register for guests and an account menu (name, email, role, Log out) for users.
 - [x] `AdminUserSeeder` with local accounts `admin@yummy.test`, `editor@yummy.test`, `reader@yummy.test` (password `password`).

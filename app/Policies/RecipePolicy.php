@@ -40,10 +40,18 @@ class RecipePolicy
     }
 
     /**
-     * Determine whether the user may delete the recipe (admins only).
+     * Determine whether the user may delete the recipe.
+     *
+     * Admins may delete any recipe; editors only the recipes they wrote.
      */
     public function delete(User $user, Recipe $recipe): bool
     {
-        return $user->isAdmin();
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        return $user->canManageRecipes()
+            && $recipe->user_id !== null
+            && $recipe->user_id === $user->id;
     }
 }
