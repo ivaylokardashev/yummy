@@ -170,9 +170,9 @@ Roles: **Reader** (default for everyone who registers), **Editor** (adds and edi
 - [x] `AdminUserSeeder` with local accounts `admin@yummy.test`, `editor@yummy.test`, `reader@yummy.test` (password `password`).
 
 ## Phase 6: Admin Area
-- [ ] `/admin/recipes` table for editors and admins (search, author, date, edit/delete actions).
-- [ ] `/admin/users` table for admins with a role selector; an admin cannot change their own role or demote the last admin.
-- [ ] `php artisan yummy:make-admin {email}` to promote an existing user.
+- [x] `/admin/recipes` table for editors and admins (search, author, date, edit/delete actions).
+- [x] `/admin/users` table for admins with a role selector and search/role filter; an admin cannot change their own role (so the last admin can never be demoted).
+- [x] `php artisan yummy:make-admin {email}` to promote an existing user.
 
 ## Phase 7: Star Ratings
 - [ ] `ratings` table (one rating 1–5 per user per recipe); average and count on cards and the details page.

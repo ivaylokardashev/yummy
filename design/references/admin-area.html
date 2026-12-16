@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yummy mockup — Admin area: Recipes and Users</title>
+<!--
+  Design reference for Phase 2 (admin area). Static mockup only — not used by the app.
+  Open this file directly in a browser. Uses the Yummy tokens from design/styles/design-tokens.css.
+  Icons are Lucide outline icons (stroke 2px), inlined like resources/views/components/ui/icon.blade.php.
+-->
+<link rel="stylesheet" href="../styles/design-tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--yummy-background); color: var(--yummy-text); font-family: var(--yummy-font-body); font-size: 14px; line-height: 1.5; }
+  .board { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+  .board > h1 { font-family: var(--yummy-font-display); font-size: 30px; margin: 0 0 4px; }
+  .board > p.lead { color: var(--yummy-muted); margin: 0 0 32px; }
+  .section-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--yummy-muted); margin: 48px 0 12px; }
+  .note { color: var(--yummy-muted); font-size: 13px; margin: 8px 0 0; }
+  .frame { border: 1px dashed #cfc7ba; border-radius: 16px; padding: 20px; background: var(--yummy-background); }
+  svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  svg.i.sm { width: 16px; height: 16px; }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--yummy-primary); outline-offset: 2px; }
+
+  /* Header (from Phase 1) */
+  .header { background: var(--yummy-surface); border: 1px solid var(--yummy-border); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; margin-bottom: 24px; }
+  .header img { height: 40px; display: block; }
+  .header .right { display: flex; align-items: center; gap: 20px; }
+  .nav { display: flex; gap: 20px; }
+  .nav a { font-weight: 600; color: var(--yummy-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .nav a.active { color: var(--yummy-primary); }
+  .pill-user { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border: 1px solid var(--yummy-border); border-radius: 9999px; font-weight: 600; }
+  .avatar { width: 28px; height: 28px; border-radius: 9999px; background: #FBF3EA; color: var(--yummy-primary); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex: none; }
+  .avatar.lg { width: 36px; height: 36px; font-size: 13px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--yummy-radius-control); font-weight: 600; font-size: 14px; padding: 10px 18px; border: 0; cursor: pointer; text-decoration: none; font-family: inherit; white-space: nowrap; }
+  .btn.sm { padding: 7px 12px; font-size: 13px; }
+  .btn.primary { background: var(--yummy-primary); color: #fff; }
+  .btn.primary:hover { background: var(--yummy-primary-hover); }
+  .btn.neutral { background: #fff; color: var(--yummy-text); border: 1px solid var(--yummy-border); }
+  .btn.neutral:hover { background: var(--yummy-background); }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+  /* Admin page */
+  .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .page-head h2 { font-family: var(--yummy-font-display); font-size: 32px; line-height: 1.2; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .page-head p { color: var(--yummy-muted); margin: 4px 0 0; font-size: 15px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--yummy-border); margin: 24px 0 20px; }
+  .tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; font-weight: 600; color: var(--yummy-muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs a.active { color: var(--yummy-primary); border-bottom-color: var(--yummy-primary); }
+  .count { background: #F1F5F9; color: #334155; font-size: 12px; border-radius: 9999px; padding: 0 8px; }
+  .tabs a.active .count { background: #FBF3EA; color: var(--yummy-primary); }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .toolbar form { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; }
+  .search { position: relative; flex: 1; min-width: 220px; max-width: 380px; }
+  .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--yummy-muted); }
+  .search input { width: 100%; border: 1px solid var(--yummy-border); border-radius: 8px; padding: 10px 12px 10px 38px; font: inherit; background: #fff; }
+  select { border: 1px solid var(--yummy-border); border-radius: 8px; padding: 9px 32px 9px 12px; font: inherit; background: #fff; color: var(--yummy-text); }
+
+  .table-card { background: #fff; border: 1px solid var(--yummy-border); border-radius: 12px; box-shadow: var(--yummy-shadow-card); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--yummy-muted); font-weight: 700; background: #FBFAF7; padding: 12px 16px; border-bottom: 1px solid var(--yummy-border); }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--yummy-border); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: #FDFBF8; }
+  .recipe-cell { display: flex; align-items: center; gap: 12px; }
+  .thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #F3EEE6; flex: none; }
+  .title { font-weight: 600; }
+  .muted { color: var(--yummy-muted); font-size: 13px; }
+  .badge { display: inline-flex; align-items: center; border-radius: 9999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+  .b-breakfast { background: #FCE8C8; color: #713F12; } .b-dinner { background: #E9E3F8; color: #44336B; } .b-dessert { background: #FCE1E1; color: #7F1D1D; }
+  .b-easy { background: #DCFCE7; color: #166534; } .b-medium { background: #FEF3C7; color: #92400E; } .b-hard { background: #FEE2E2; color: #991B1B; }
+  .r-reader { background: #F1F5F9; color: #334155; } .r-editor { background: #E9E3F8; color: #44336B; } .r-admin { background: #FCE8C8; color: #713F12; }
+  .b-you { background: #FBF3EA; color: var(--yummy-primary); margin-left: 6px; }
+  .actions { display: flex; justify-content: flex-end; gap: 4px; }
+  .icon-btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--yummy-muted); background: none; border: 0; cursor: pointer; text-decoration: none; }
+  .icon-btn:hover { background: #FBF3EA; color: var(--yummy-primary); }
+  .icon-btn.danger:hover { background: #FEF2F2; color: #DC2626; }
+  .role-form { display: flex; gap: 8px; align-items: center; }
+  .role-form select { padding: 7px 30px 7px 10px; font-size: 13px; }
+  .table-foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid var(--yummy-border); color: var(--yummy-muted); font-size: 13px; }
+  .pager { display: flex; gap: 6px; }
+  .pager span { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--yummy-border); background: #fff; }
+  .pager span.on { background: var(--yummy-primary); color: #fff; border-color: var(--yummy-primary); }
+
+  .alert { display: flex; gap: 10px; align-items: center; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-weight: 500; }
+  .alert.success { background: var(--yummy-success-bg); border: 1px solid var(--yummy-success-border); color: var(--yummy-success-text); }
+  .alert.error { background: var(--yummy-error-bg); border: 1px solid var(--yummy-error-border); color: var(--yummy-error-text); }
+
+  .empty { text-align: center; padding: 48px 16px; }
+  .empty .ico { width: 64px; height: 64px; border-radius: 9999px; background: #FBF3EA; color: var(--yummy-primary); display: inline-flex; align-items: center; justify-content: center; }
+  .empty h3 { font-family: var(--yummy-font-display); font-size: 22px; margin: 12px 0 4px; }
+
+  /* Mobile cards */
+  .phone { max-width: 390px; }
+  .m-card { background: #fff; border: 1px solid var(--yummy-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: var(--yummy-shadow-card); }
+  .m-row { display: flex; gap: 12px; align-items: center; }
+  .m-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .m-actions { display: flex; gap: 8px; border-top: 1px solid var(--yummy-border); padding-top: 10px; }
+  .m-actions .btn { flex: 1; }
+  dl.m-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 10px 0; font-size: 13px; }
+  dl.m-dl dt { color: var(--yummy-muted); }
+  dl.m-dl dd { margin: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
+  <symbol id="book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="search-x" viewBox="0 0 24 24"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+</svg>
+
+<main class="board">
+  <h1>Admin area — Phase 2 mockups</h1>
+  <p class="lead">Recipes table (editors and admins) and Users table with role management (admins only). Reuses the Phase 1 header, badges, buttons and alerts.</p>
+
+  <!-- ============ 1. RECIPES TAB (ADMIN) ============ -->
+  <p class="section-title">1 · Admin › Recipes — admin, desktop</p>
+  <div class="frame">
+    <div class="header">
+      <img src="../images/brandings/yummy-logo.png" alt="Yummy">
+      <div class="right">
+        <nav class="nav" aria-label="Main navigation"><a href="#">Home</a><a class="active" href="#" aria-current="page"><svg class="i sm"><use href="#shield-check"/></svg>Admin</a></nav>
+        <a class="btn primary sm" href="#"><svg class="i sm"><use href="#plus"/></svg>Add New Recipe</a>
+        <span class="pill-user"><span class="avatar">YA</span>Yummy<svg class="i sm"><use href="#chevron-down"/></svg></span>
+      </div>
+    </div>
+
+    <div class="page-head">
+      <div>
+        <h2><svg class="i" style="width:28px;height:28px;color:var(--yummy-primary)"><use href="#shield-check"/></svg>Admin</h2>
+        <p>Manage recipes and who can edit them.</p>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Admin sections">
+      <a class="active" href="#" aria-current="page"><svg class="i sm"><use href="#book-open"/></svg>Recipes <span class="count">24</span></a>
+      <a href="#users"><svg class="i sm"><use href="#users"/></svg>Users <span class="count">9</span></a>
+    </nav>
+
+    <div class="toolbar">
+      <form role="search">
+        <label class="search"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search recipes</span><svg class="i sm"><use href="#search"/></svg><input type="search" placeholder="Search recipes..."></label>
+        <button class="btn neutral" type="button">Search</button>
+      </form>
+      <a class="btn primary" href="#"><svg class="i sm"><use href="#plus"/></svg>Add New Recipe</a>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Recipes</caption>
+        <thead><tr><th scope="col">Recipe</th><th scope="col">Category</th><th scope="col">Difficulty</th><th scope="col">Author</th><th scope="col">Updated</th><th scope="col" style="text-align:right">Actions</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="recipe-cell"><img class="thumb" src="../images/recipes/classic-berry-pancakes.jpg" alt=""><div><div class="title">Classic Berry Pancakes</div><div class="muted">20 mins</div></div></div></td>
+            <td><span class="badge b-breakfast">Breakfast</span></td>
+            <td><span class="badge b-easy">Easy</span></td>
+            <td>Yummy Editor</td>
+            <td class="muted">Dec 16, 2026</td>
+            <td><div class="actions"><a class="icon-btn" href="#" aria-label="View Classic Berry Pancakes"><svg class="i"><use href="#eye"/></svg></a><a class="icon-btn" href="#" aria-label="Edit Classic Berry Pancakes"><svg class="i"><use href="#pencil"/></svg></a><button class="icon-btn danger" type="button" aria-label="Delete Classic Berry Pancakes"><svg class="i"><use href="#trash-2"/></svg></button></div></td>
+          </tr>
+          <tr>
+            <td><div class="recipe-cell"><img class="thumb" src="../images/recipes/creamy-tuscan-pasta.jpg" alt=""><div><div class="title">Creamy Tuscan Pasta</div><div class="muted">30 mins</div></div></div></td>
+            <td><span class="badge b-dinner">Dinner</span></td>
+            <td><span class="badge b-medium">Medium</span></td>
+            <td>Yummy Admin</td>
+            <td class="muted">Dec 15, 2026</td>
+            <td><div class="actions"><a class="icon-btn" href="#" aria-label="View Creamy Tuscan Pasta"><svg class="i"><use href="#eye"/></svg></a><a class="icon-btn" href="#" aria-label="Edit Creamy Tuscan Pasta"><svg class="i"><use href="#pencil"/></svg></a><button class="icon-btn danger" type="button" aria-label="Delete Creamy Tuscan Pasta"><svg class="i"><use href="#trash-2"/></svg></button></div></td>
+          </tr>
+          <tr>
+            <td><div class="recipe-cell"><img class="thumb" src="../images/recipes/grilled-steak.jpg" alt=""><div><div class="title">Grilled Steak</div><div class="muted">45 mins</div></div></div></td>
+            <td><span class="badge b-dinner">Dinner</span></td>
+            <td><span class="badge b-hard">Hard</span></td>
+            <td class="muted">—</td>
+            <td class="muted">Dec 2, 2026</td>
+            <td><div class="actions"><a class="icon-btn" href="#" aria-label="View Grilled Steak"><svg class="i"><use href="#eye"/></svg></a><a class="icon-btn" href="#" aria-label="Edit Grilled Steak"><svg class="i"><use href="#pencil"/></svg></a><button class="icon-btn danger" type="button" aria-label="Delete Grilled Steak"><svg class="i"><use href="#trash-2"/></svg></button></div></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-foot"><span>Showing 1–3 of 24 recipes</span><span class="pager"><span class="on">1</span><span>2</span></span></div>
+    </div>
+    <p class="note">Author shows "—" for recipes created before accounts existed. Delete opens the existing confirmation dialog. Icon-only actions have accessible names.</p>
+  </div>
+
+  <!-- ============ 2. EDITOR VIEW ============ -->
+  <p class="section-title">2 · Editor › Recipes — editor (labelled "Editor", no Users tab, no Delete)</p>
+  <div class="frame">
+    <div class="header">
+      <img src="../images/brandings/yummy-logo.png" alt="Yummy">
+      <div class="right">
+        <nav class="nav" aria-label="Main navigation"><a href="#">Home</a><a class="active" href="#" aria-current="page"><svg class="i sm"><use href="#settings"/></svg>Editor</a></nav>
+        <a class="btn primary sm" href="#"><svg class="i sm"><use href="#plus"/></svg>Add New Recipe</a>
+        <span class="pill-user"><span class="avatar">YE</span>Yummy<svg class="i sm"><use href="#chevron-down"/></svg></span>
+      </div>
+    </div>
+    <div class="page-head"><div><h2><svg class="i" style="width:28px;height:28px;color:var(--yummy-primary)"><use href="#settings"/></svg>Editor</h2><p>Add and edit recipes.</p></div></div>
+    <nav class="tabs" aria-label="Admin sections" style="margin-top:0">
+      <a class="active" href="#" aria-current="page"><svg class="i sm"><use href="#book-open"/></svg>Recipes <span class="count">24</span></a>
+    </nav>
+    <div class="table-card">
+      <table>
+        <thead><tr><th scope="col">Recipe</th><th scope="col">Category</th><th scope="col">Difficulty</th><th scope="col">Author</th><th scope="col">Updated</th><th scope="col" style="text-align:right">Actions</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="recipe-cell"><img class="thumb" src="../images/recipes/classic-berry-pancakes.jpg" alt=""><div><div class="title">Classic Berry Pancakes</div><div class="muted">20 mins</div></div></div></td>
+            <td><span class="badge b-breakfast">Breakfast</span></td><td><span class="badge b-easy">Easy</span></td><td>Yummy Editor</td><td class="muted">Dec 16, 2026</td>
+            <td><div class="actions"><a class="icon-btn" href="#" aria-label="View Classic Berry Pancakes"><svg class="i"><use href="#eye"/></svg></a><a class="icon-btn" href="#" aria-label="Edit Classic Berry Pancakes"><svg class="i"><use href="#pencil"/></svg></a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ 3. USERS TAB ============ -->
+  <p class="section-title" id="users">3 · Admin › Users — admin, after changing a role</p>
+  <div class="frame">
+    <div class="page-head"><div><h2><svg class="i" style="width:28px;height:28px;color:var(--yummy-primary)"><use href="#shield-check"/></svg>Admin</h2><p>Manage recipes and who can edit them.</p></div></div>
+    <nav class="tabs" aria-label="Admin sections">
+      <a href="#"><svg class="i sm"><use href="#book-open"/></svg>Recipes <span class="count">24</span></a>
+      <a class="active" href="#" aria-current="page"><svg class="i sm"><use href="#users"/></svg>Users <span class="count">9</span></a>
+    </nav>
+
+    <div class="alert success" role="status"><svg class="i"><use href="#circle-check"/></svg>Maria Cook is now an Editor.</div>
+
+    <div class="toolbar">
+      <form role="search">
+        <label class="search"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search users</span><svg class="i sm"><use href="#search"/></svg><input type="search" placeholder="Search by name or email..."></label>
+        <label><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Filter by role</span><select><option>All roles</option><option>Reader</option><option>Editor</option><option>Admin</option></select></label>
+        <button class="btn neutral" type="button">Filter</button>
+      </form>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Users</caption>
+        <thead><tr><th scope="col">User</th><th scope="col">Role</th><th scope="col">Recipes</th><th scope="col">Joined</th><th scope="col">Change role</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="recipe-cell"><span class="avatar lg">MC</span><div><div class="title">Maria Cook</div><div class="muted">maria@example.com</div></div></div></td>
+            <td><span class="badge r-editor">Editor</span></td>
+            <td>0</td>
+            <td class="muted">Dec 16, 2026</td>
+            <td><form class="role-form"><label><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Role for Maria Cook</span><select><option>Reader</option><option selected>Editor</option><option>Admin</option></select></label><button class="btn neutral sm" type="button"><svg class="i sm"><use href="#check"/></svg>Save</button></form></td>
+          </tr>
+          <tr>
+            <td><div class="recipe-cell"><span class="avatar lg">YE</span><div><div class="title">Yummy Editor</div><div class="muted">editor@yummy.test</div></div></div></td>
+            <td><span class="badge r-editor">Editor</span></td>
+            <td>12</td>
+            <td class="muted">Dec 16, 2026</td>
+            <td><form class="role-form"><label><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Role for Yummy Editor</span><select><option>Reader</option><option selected>Editor</option><option>Admin</option></select></label><button class="btn neutral sm" type="button"><svg class="i sm"><use href="#check"/></svg>Save</button></form></td>
+          </tr>
+          <tr>
+            <td><div class="recipe-cell"><span class="avatar lg">YA</span><div><div class="title">Yummy Admin <span class="badge b-you">You</span></div><div class="muted">admin@yummy.test</div></div></div></td>
+            <td><span class="badge r-admin">Admin</span></td>
+            <td>8</td>
+            <td class="muted">Dec 16, 2026</td>
+            <td class="muted">You can't change your own role.</td>
+          </tr>
+          <tr>
+            <td><div class="recipe-cell"><span class="avatar lg">YR</span><div><div class="title">Yummy Reader</div><div class="muted">reader@yummy.test</div></div></div></td>
+            <td><span class="badge r-reader">Reader</span></td>
+            <td>0</td>
+            <td class="muted">Dec 16, 2026</td>
+            <td><form class="role-form"><label><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Role for Yummy Reader</span><select><option selected>Reader</option><option>Editor</option><option>Admin</option></select></label><button class="btn neutral sm" type="button"><svg class="i sm"><use href="#check"/></svg>Save</button></form></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-foot"><span>Showing 1–4 of 9 users</span><span class="pager"><span class="on">1</span><span>2</span><span>3</span></span></div>
+    </div>
+    <p class="note">Each row is its own small form (role select + Save) — works without JavaScript. Your own row has no form. Errors (e.g. trying to change your own role) show in the red alert style.</p>
+  </div>
+
+  <!-- ============ 4. EMPTY SEARCH + ERROR ============ -->
+  <p class="section-title">4 · No results and error alert</p>
+  <div class="frame">
+    <div class="alert error" role="alert"><svg class="i"><use href="#circle-alert"/></svg>You cannot change your own role.</div>
+    <div class="table-card">
+      <div class="empty">
+        <span class="ico"><svg class="i" style="width:30px;height:30px"><use href="#search-x"/></svg></span>
+        <h3>No recipes found</h3>
+        <p class="muted">Nothing matches "lasagna". Try another search.</p>
+        <a class="btn neutral" href="#" style="margin-top:12px">Clear search</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 5. MOBILE ============ -->
+  <p class="section-title">5 · Mobile (390px) — tables become cards</p>
+  <div style="display:grid; gap:24px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); align-items:start">
+    <div class="frame phone">
+      <nav class="tabs" aria-label="Admin sections" style="margin-top:0">
+        <a class="active" href="#"><svg class="i sm"><use href="#book-open"/></svg>Recipes <span class="count">24</span></a>
+        <a href="#"><svg class="i sm"><use href="#users"/></svg>Users <span class="count">9</span></a>
+      </nav>
+      <div class="m-card">
+        <div class="m-row"><img class="thumb" src="../images/recipes/creamy-tuscan-pasta.jpg" alt=""><div><div class="title">Creamy Tuscan Pasta</div><div class="muted">by Yummy Admin · Dec 15, 2026</div></div></div>
+        <div class="m-meta"><span class="badge b-dinner">Dinner</span><span class="badge b-medium">Medium</span></div>
+        <div class="m-actions"><a class="btn neutral sm" href="#"><svg class="i sm"><use href="#eye"/></svg>View</a><a class="btn neutral sm" href="#"><svg class="i sm"><use href="#pencil"/></svg>Edit</a><button class="btn neutral sm" type="button" style="color:#DC2626"><svg class="i sm"><use href="#trash-2"/></svg>Delete</button></div>
+      </div>
+    </div>
+    <div class="frame phone">
+      <nav class="tabs" aria-label="Admin sections" style="margin-top:0">
+        <a href="#"><svg class="i sm"><use href="#book-open"/></svg>Recipes <span class="count">24</span></a>
+        <a class="active" href="#"><svg class="i sm"><use href="#users"/></svg>Users <span class="count">9</span></a>
+      </nav>
+      <div class="m-card">
+        <div class="m-row"><span class="avatar lg">MC</span><div><div class="title">Maria Cook</div><div class="muted">maria@example.com</div></div></div>
+        <dl class="m-dl"><dt>Role</dt><dd><span class="badge r-editor">Editor</span></dd><dt>Recipes</dt><dd>0</dd><dt>Joined</dt><dd>Dec 16, 2026</dd></dl>
+        <form class="role-form" style="border-top:1px solid var(--yummy-border); padding-top:10px"><label style="flex:1"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Role for Maria Cook</span><select style="width:100%"><option>Reader</option><option selected>Editor</option><option>Admin</option></select></label><button class="btn neutral sm" type="button"><svg class="i sm"><use href="#check"/></svg>Save</button></form>
+      </div>
+    </div>
+  </div>
+  <p class="note">Below the md breakpoint each row becomes a card; actions become labelled buttons. Tablet keeps the table with horizontal scroll if needed.</p>
+</main>
+</body>
+</html>

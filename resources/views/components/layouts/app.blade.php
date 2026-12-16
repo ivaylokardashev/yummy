@@ -24,18 +24,47 @@
                 <img src="{{ asset('images/yummy-logo.png') }}" alt="Yummy" class="h-9 w-auto sm:h-11" />
             </a>
 
+            @php
+                [$staffAreaLabel, $staffAreaIcon] = auth()->user()?->isAdmin() ? ['Admin', 'shield-check'] : ['Editor', 'settings'];
+            @endphp
+
             <div class="flex items-center gap-2 sm:gap-6">
-                <nav aria-label="Main navigation" class="hidden sm:block">
+                <nav aria-label="Main navigation" class="hidden items-center gap-6 sm:flex">
                     <a href="{{ route('recipes.index') }}"
                         @if (request()->routeIs('recipes.index')) aria-current="page" @endif
                         @class([
-                            'rounded text-sm font-semibold transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2',
+                            'inline-flex items-center rounded text-sm font-semibold leading-5 transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2',
                             'text-yummy-primary' => request()->routeIs('recipes.index'),
                             'text-yummy-muted' => ! request()->routeIs('recipes.index'),
                         ])>
                         Home
                     </a>
+
+                    @can('access-admin')
+                        <a href="{{ route('admin.recipes.index') }}"
+                            @if (request()->routeIs('admin.*')) aria-current="page" @endif
+                            @class([
+                                'inline-flex items-center gap-1.5 rounded text-sm font-semibold leading-5 transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2',
+                                'text-yummy-primary' => request()->routeIs('admin.*'),
+                                'text-yummy-muted' => ! request()->routeIs('admin.*'),
+                            ])>
+                            <x-ui.icon :name="$staffAreaIcon" class="size-4" />
+                            {{ $staffAreaLabel }}
+                        </a>
+                    @endcan
                 </nav>
+
+                @can('access-admin')
+                    <a href="{{ route('admin.recipes.index') }}" aria-label="{{ $staffAreaLabel }}"
+                        @if (request()->routeIs('admin.*')) aria-current="page" @endif
+                        @class([
+                            'rounded p-1 transition-colors hover:text-yummy-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yummy-primary focus-visible:ring-offset-2 sm:hidden',
+                            'text-yummy-primary' => request()->routeIs('admin.*'),
+                            'text-yummy-muted' => ! request()->routeIs('admin.*'),
+                        ])>
+                        <x-ui.icon :name="$staffAreaIcon" class="size-5" />
+                    </a>
+                @endcan
 
                 @can('create', App\Models\Recipe::class)
                     <x-ui.button :href="route('recipes.create')" icon="plus" size="sm">

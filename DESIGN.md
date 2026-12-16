@@ -338,6 +338,28 @@ Role badges reuse the badge pill (`x-ui.badge type="role"`):
 | Editor | `#E9E3F8` | `#44336B` | `role-editor-*` |
 | Admin | `#FCE8C8` | `#713F12` | `role-admin-*` |
 
+### 4.16 Admin header and tabs (`x-admin.header`)
+
+- Admins: page title `Admin` (Playfair, 32px) with a terracotta `shield-check` icon, subtitle `Manage recipes and who can edit them.`
+- Editors: the same area is titled `Editor` with a `settings` icon and the subtitle `Add and edit recipes.`, so editors are never told they are admins. The browser title follows (`Admin · Recipes` / `Editor · Recipes`).
+- Underlined tab nav (`aria-label="Admin sections"`): `Recipes` (`book-open`) for editors and admins; `Users` (`users`) for admins only.
+- Active tab: terracotta text and a 2px terracotta bottom border, `aria-current="page"`. Each tab has a count pill (cream/terracotta when active, slate otherwise).
+- Counts come from a view composer in `AppServiceProvider`; the user count is only computed for admins.
+
+### 4.17 Admin data table
+
+- White card (`rounded-xl`, border, `shadow-card`), header row `#FBFAF7` with 12px uppercase muted labels, rows separated by the border colour, hover row `#FDFBF8`. Visually hidden `<caption>`.
+- Shown from the `md` breakpoint; below `md` each row becomes a stacked card with labelled buttons. Tablet keeps the table with horizontal scroll if needed.
+- Icon-only row actions are 36px square buttons with an `aria-label` naming the item (e.g. `Edit Classic Berry Pancakes`); Delete uses the red hover and opens the existing confirmation dialog.
+- Footer: `Showing X–Y of Z …` with the standard pagination links.
+- Empty search: centred `search-x` icon in a cream circle, `No recipes found` / `No users found`, a short hint and a neutral `Clear search` button.
+
+### 4.18 Avatar initials and role form
+
+- Avatar: cream circle with up to two terracotta initials (`User::initials()`), 28px in the account menu, 36px in tables. Decorative (`aria-hidden`).
+- Role form: one small form per user row (`PATCH`), a compact select with a visually hidden `Role for {name}` label and a neutral small `Save` button (`check`). Works without JavaScript.
+- The signed-in admin's row shows a `You` pill and the muted text `You can't change your own role.` instead of a form.
+
 ---
 
 ## 5. Spacing, Shape and Elevation
@@ -434,6 +456,12 @@ Use **Lucide** outline icons consistently. Do not mix Lucide with Heroicons or e
 | Email field / send email | `mail` |
 | Password field | `lock` |
 | Reset password | `key-round` |
+| Admin area | `shield-check` |
+| Editor area (same pages, signed in as editor) | `settings` |
+| Admin recipes tab | `book-open` |
+| Users / admin users tab | `users` |
+| No search results | `search-x` |
+| Save role | `check` |
 
 Inspect existing dependencies before installing Lucide. Use the appropriate Lucide integration for the existing Laravel and frontend setup.
 
@@ -596,6 +624,16 @@ Reference: `design/references/auth-and-header.html`.
 - **Register** (`auth/register.blade.php`): heading `Join Yummy`, Name, Email, Password (help: `At least 8 characters.`), Confirm password, `Create account` button, footer link to Log in.
 - **Forgot password** (`auth/forgot-password.blade.php`): Email and `Email reset link`; success alert after sending; `Back to log in` footer.
 - **Reset password** (`auth/reset-password.blade.php`): Email (prefilled), New password, Confirm new password, `Reset password` (`key-round` icon).
+
+### 9.6b Admin area — `admin/recipes/index.blade.php`, `admin/users/index.blade.php`
+
+Reference: `design/references/admin-area.html`.
+
+- **Header link:** admins see an `Admin` nav link (`shield-check`), editors see `Editor` (`settings`), after Home and active on any `admin.*` page; on mobile it is an icon-only link labelled `Admin` / `Editor`.
+- **`/admin`** redirects to `/admin/recipes`. Guests are sent to log in; readers get 403; `/admin/users` is admin-only (403 for editors).
+- **Recipes tab:** search by title + `Add New Recipe`; table columns Recipe (thumbnail, title, prep time), Category, Difficulty, Author (`—` when none), Updated, Actions (View, Edit, Delete — Delete for admins only). Deleting from here returns to the same admin page.
+- **Users tab:** search by name or email, role filter (`All roles`, Reader, Editor, Admin) and `Filter`; columns User (avatar, name, email), Role, Recipes, Joined, Change role.
+- Success and error flashes use the standard alerts (e.g. `Maria Cook is now an Editor.`, `You cannot change your own role.`).
 
 ### 9.7 Feedback states
 

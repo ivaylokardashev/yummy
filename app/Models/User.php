@@ -70,4 +70,16 @@ class User extends Authenticatable
     {
         return $this->role->canManageRecipes();
     }
+
+    /**
+     * Get up to two initials from the user's name, for avatars.
+     */
+    public function initials(): string
+    {
+        return collect(preg_split('/\s+/', trim($this->name)))
+            ->filter()
+            ->take(2)
+            ->map(fn (string $part): string => mb_strtoupper(mb_substr($part, 0, 1)))
+            ->implode('');
+    }
 }

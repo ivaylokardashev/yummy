@@ -44,4 +44,31 @@ class HeaderNavigationTest extends TestCase
             ->assertSee(route('recipes.create'), false)
             ->assertSee('Editor');
     }
+
+    public function test_editor_sees_the_admin_link(): void
+    {
+        $this->actingAs(User::factory()->editor()->create())
+            ->get(route('recipes.index'))
+            ->assertOk()
+            ->assertSee('href="'.route('admin.recipes.index').'"', false)
+            ->assertSee('aria-label="Editor"', false)
+            ->assertDontSee('aria-label="Admin"', false);
+    }
+
+    public function test_admin_sees_the_admin_link_labelled_admin(): void
+    {
+        $this->actingAs(User::factory()->admin()->create())
+            ->get(route('recipes.index'))
+            ->assertOk()
+            ->assertSee('aria-label="Admin"', false)
+            ->assertDontSee('aria-label="Editor"', false);
+    }
+
+    public function test_reader_does_not_see_the_admin_link(): void
+    {
+        $this->actingAs(User::factory()->reader()->create())
+            ->get(route('recipes.index'))
+            ->assertOk()
+            ->assertDontSee(route('admin.recipes.index'), false);
+    }
 }

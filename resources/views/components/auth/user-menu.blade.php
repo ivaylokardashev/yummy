@@ -1,11 +1,7 @@
 @props(['user'])
 
 @php
-    $initials = collect(preg_split('/\s+/', trim($user->name)))
-        ->filter()
-        ->take(2)
-        ->map(fn (string $part): string => mb_strtoupper(mb_substr($part, 0, 1)))
-        ->implode('');
+    $initials = $user->initials();
     $firstName = \Illuminate\Support\Str::before(trim($user->name), ' ');
 @endphp
 

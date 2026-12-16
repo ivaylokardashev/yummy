@@ -113,8 +113,10 @@ class RecipeController extends Controller
 
         $recipe->delete();
 
-        return redirect()
-            ->route('recipes.index')
+        $previousUrl = url()->previous();
+        $cameFromAdmin = str_starts_with($previousUrl, route('admin.recipes.index'));
+
+        return ($cameFromAdmin ? redirect()->to($previousUrl) : redirect()->route('recipes.index'))
             ->with('success', 'Recipe deleted successfully.');
     }
 }

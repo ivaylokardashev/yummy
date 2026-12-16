@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\RecipeController as AdminRecipeController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\RecipeController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,3 +17,16 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::resource('recipes', RecipeController::class)->only(['index', 'show']);
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'can:access-admin'])
+    ->group(function () {
+        Route::redirect('/', '/admin/recipes')->name('index');
+        Route::get('recipes', [AdminRecipeController::class, 'index'])->name('recipes.index');
+
+        Route::middleware('can:manage-users')->group(function () {
+            Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
+            Route::patch('users/{user}/role', [UserRoleController::class, 'update'])->name('users.role.update');
+        });
+    });
